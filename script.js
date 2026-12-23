@@ -1,212 +1,335 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // --- 1. Current Year Footer Update ---
-    const yearEl = document.getElementById('current-year');
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-    }
-    // --- 2. Theme Switcher Logic ---
-    const themeToggle = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // --- Project Catalog (Single source of truth for rich Case Study Modal) ---
+    const PROJECTS = {
+        phantom: {
+            title: 'PHANTOM — 2D-to-3D Animation Studio',
+            tags: ['Blender 5.2', 'Cycles', 'GSAP / Canvas', 'GLB Rig'],
+            description:
+                'An end-to-end stylized animation pipeline connecting a frame-locked 2D HTML5 Canvas + GSAP short film with a path-traced 3D Blender Cycles master. Features a custom Z-sweep ghost transformation shader, 3 rigged armatures, and 9 animated timeline cameras.',
+            highlights: [
+                '1920×1080 @ 24fps Cycles master paired with a -14.0 LUFS stereo soundtrack',
+                'Custom NG_Phantom_Phase_Control shader driving the Z-sweep ghost transformation',
+                '4 rounds of visual critic QA contact sheets catching bloom, normal, and prop issues',
+                'Exported interactive rigged GLB viewable directly in the hero 3D viewport'
+            ],
+            mediaType: 'glb',
+            mediaSrc: 'assets/images/phantom_animated.glb',
+            poster: 'assets/images/phantom-poster.jpg',
+            links: [
+                { label: 'View Poster', href: 'assets/images/phantom-poster.jpg', primary: true },
+                { label: 'Phase Loop', href: 'assets/images/phantom-phase-sweep.webp', primary: false }
+            ]
+        },
+        'uncanny-valley': {
+            title: 'Uncanny Valley',
+            tags: ['Photoshop', '2D Compositing', 'Visual Research'],
+            description:
+                'An exploration of how the uncanny valley emerges inside the visual language of Pokémon cards — blending nostalgia, character design, and stylized illustration. Through digital reconstruction, the study breaks down how line weight, shading, color gradients, and framing shift a familiar image into subtle unease.',
+            highlights: [
+                'Close visual deconstruction of stylized creature proportions and expressions',
+                'Multi-layer Photoshop compositing, typography, and card layout reconstruction',
+                'Documented process study analyzing emotional response and visual tension'
+            ],
+            mediaType: 'image',
+            mediaSrc: 'assets/images/p1finalg.png',
+            links: [
+                { label: 'Open Project PDF', href: 'assets/Project 1_ Uncanny Valley.pdf', primary: true },
+                { label: 'Adobe Cloud', href: 'https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:3ee11ad7-57cb-4368-8385-19df9f7a56a3', primary: false }
+            ]
+        },
+        'quasi-object': {
+            title: 'Quasi-Object',
+            tags: ['Blender', '3D Modeling', 'UV Collage', 'WebGL'],
+            description:
+                'An investigation of a quasi-object — a form that never settles into a single stable identity, becoming real only through perception, camera angle, and interaction. Built in Blender with layered collage textures so meaning shifts continuously as you orbit.',
+            highlights: [
+                'Interactive WebGL / GLB model with live camera orbit, zoom, and AR support',
+                'Expressive UV-mapped texture collage fusing organic and digital motifs',
+                'Full design documentation capturing ideation, wireframes, and render studies'
+            ],
+            mediaType: 'glb',
+            mediaSrc: 'assets/images/toydoll4.glb',
+            poster: 'assets/images/p2finalg.png',
+            links: [
+                { label: 'Open Project PDF', href: 'assets/ceballos_malachi project 2_ Quasi-Object.pdf', primary: true },
+                { label: 'Adobe Cloud', href: 'https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:2b427066-2a0e-478a-9555-58ef088197b3', primary: false }
+            ]
+        },
+        'time-based': {
+            title: 'Time-Based Media & Interactivity',
+            tags: ['Premiere Pro', '4D Motion', 'Interactive Pacing'],
+            description:
+                'A responsive, character-driven micro-experience exploring how animation behaves when time and viewer interaction intersect. Motion, pacing, and visual states evolve to create a concise but expressive digital environment.',
+            highlights: [
+                'Edited and sequenced in Adobe Premiere Pro with deliberate rhythmic pacing',
+                'Blends traditional motion principles with interactive digital presentation',
+                'Published video reel accompanied by full Acrobat process documentation'
+            ],
+            mediaType: 'video',
+            mediaSrc: 'https://www.youtube.com/embed/GpIxG9xPvXA?si=oxWvYW040oyXgrFV',
+            links: [
+                { label: 'Adobe Cloud Docs', href: 'https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:abfb7c18-2155-4985-bc55-4617f5ca5579', primary: true },
+                { label: 'Watch on YouTube', href: 'https://www.youtube.com/watch?v=GpIxG9xPvXA', primary: false }
+            ]
+        }
+    };
 
-    // Determine initial theme
-    let currentTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    // --- 1. Footer Year ---
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // --- 2. Theme Toggle (Cyber-Studio Dark default) ---
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('mc-theme');
+    let currentTheme = savedTheme || 'dark';
     document.documentElement.setAttribute('data-theme', currentTheme);
-    themeToggle.addEventListener('click', () => {
-        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        localStorage.setItem('theme', currentTheme);
-    });
-    // --- 3. Mobile Navigation Menu Toggle ---
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('mc-theme', currentTheme);
+        });
+    }
+
+    // --- 3. Mobile Nav ---
     const mobileToggle = document.getElementById('mobile-toggle');
     const navMenu = document.getElementById('nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
+
     if (mobileToggle && navMenu) {
         mobileToggle.addEventListener('click', () => {
-            const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-            mobileToggle.setAttribute('aria-expanded', !isExpanded);
+            const open = mobileToggle.getAttribute('aria-expanded') === 'true';
+            mobileToggle.setAttribute('aria-expanded', String(!open));
             navMenu.classList.toggle('active');
         });
-        // Close menu when clicking links
-        navLinks.forEach(link => {
+
+        navLinks.forEach((link) => {
             link.addEventListener('click', () => {
                 mobileToggle.setAttribute('aria-expanded', 'false');
                 navMenu.classList.remove('active');
             });
         });
     }
-    // --- 4. Hero Section Typing Animation ---
-    const typingElement = document.getElementById('typing-text');
-    const words = ["feel like art.", "drive growth.", "solve problems.", "delight users."];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
-    function typeEffect() {
-        if (!typingElement) return;
-        const currentWord = words[wordIndex];
-        if (isDeleting) {
-            typingElement.textContent = currentWord.substring(0, charIndex - 1);
-            charIndex--;
-            typingSpeed = 50; // Deleting is faster
+
+    // --- 4. Hero Typing Loop ---
+    const typingEl = document.getElementById('typing-text');
+    const phrases = ['move like cinema.', 'feel like art.', 'bend perception.', 'live in 3D.'];
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let deleting = true;
+
+    function tickTyping() {
+        if (!typingEl) return;
+        const phrase = phrases[phraseIdx];
+        if (deleting) {
+            charIdx--;
+            typingEl.textContent = phrase.slice(0, charIdx);
+            if (charIdx === 0) {
+                deleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                setTimeout(tickTyping, 350);
+                return;
+            }
+            setTimeout(tickTyping, 42);
         } else {
-            typingElement.textContent = currentWord.substring(0, charIndex + 1);
-            charIndex++;
-            typingSpeed = 120;
+            charIdx++;
+            typingEl.textContent = phrase.slice(0, charIdx);
+            if (charIdx === phrase.length) {
+                deleting = true;
+                setTimeout(tickTyping, 2100);
+                return;
+            }
+            setTimeout(tickTyping, 95);
         }
-        if (!isDeleting && charIndex === currentWord.length) {
-            isDeleting = true;
-            typingSpeed = 2000; // Pause at full word
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-            typingSpeed = 500; // Pause before typing next
-        }
-        setTimeout(typeEffect, typingSpeed);
     }
-    typeEffect();
-    // --- 5. Projects Category Filtering ---
+    setTimeout(tickTyping, 2200);
+
+    // --- 5. Hero 3D Model Switcher ---
+    const heroViewer = document.getElementById('hero-model-viewer');
+    const heroFileLabel = document.getElementById('hero-model-file');
+    const modelSwitches = document.querySelectorAll('.model-switch');
+
+    modelSwitches.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            modelSwitches.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (heroViewer) {
+                heroViewer.setAttribute('src', btn.dataset.src);
+                heroViewer.setAttribute('poster', btn.dataset.poster);
+                heroViewer.setAttribute('alt', btn.dataset.caption);
+            }
+            if (heroFileLabel) {
+                heroFileLabel.textContent = btn.dataset.file;
+            }
+        });
+    });
+
+    // --- 6. Category Filtering ---
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // Update active filter button class
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            const filterValue = button.getAttribute('data-filter');
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category');
 
-                // Add fade-out visual transition first
-                card.style.opacity = '0';
-                card.style.transform = 'scale(0.95) translateY(10px)';
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach((b) => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
 
-                setTimeout(() => {
-                    if (filterValue === 'all' || category === filterValue) {
-                        card.style.display = 'flex';
-                        // Trigger fade-in
-                        setTimeout(() => {
-                            card.style.opacity = '1';
-                            card.style.transform = 'scale(1) translateY(0)';
-                        }, 50);
-                    } else {
+            const filter = btn.dataset.filter;
+            projectCards.forEach((card) => {
+                const cats = (card.dataset.category || '').split(' ');
+                const match = filter === 'all' || cats.includes(filter);
+                if (match) {
+                    card.style.display = 'flex';
+                    requestAnimationFrame(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = '';
+                    });
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.96)';
+                    setTimeout(() => {
                         card.style.display = 'none';
-                    }
-                }, 300);
+                    }, 220);
+                }
             });
         });
     });
-    // --- 6. Scroll Reveal Animation & Active Nav Highlighter ---
-    const sections = document.querySelectorAll('section');
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserverOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target); // Reveal only once
-            }
+
+    // --- 7. Scroll Reveal & Active Nav Tracking ---
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach((link) => {
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                    });
+                }
+            });
+        },
+        { rootMargin: '-40% 0px -50% 0px' }
+    );
+    sections.forEach((s) => navObserver.observe(s));
+
+    // --- 8. Rich Multi-Media Case Study Modal ---
+    const modal = document.getElementById('project-modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalMedia = document.getElementById('modal-media-container');
+    const modalTags = document.getElementById('modal-tags');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalFeatures = document.getElementById('modal-features-list');
+    const modalActions = document.getElementById('modal-actions');
+
+    function openModal(projectId, mediaOverride) {
+        const data = PROJECTS[projectId];
+        if (!data || !modal) return;
+
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.description;
+        modalTags.innerHTML = data.tags.map((t) => `<span class="project-tag">${t}</span>`).join('');
+        modalFeatures.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join('');
+        modalActions.innerHTML = data.links
+            .map(
+                (l) =>
+                    `<a href="${l.href}" target="_blank" rel="noopener noreferrer" class="btn ${l.primary ? 'btn-primary' : 'btn-secondary'}">${l.label} ↗</a>`
+            )
+            .join('');
+
+        modalMedia.innerHTML = '';
+        if (mediaOverride) {
+            modalMedia.innerHTML = `<img src="${mediaOverride}" alt="${data.title}">`;
+        } else if (data.mediaType === 'glb') {
+            modalMedia.innerHTML = `
+                <model-viewer
+                    src="${data.mediaSrc}"
+                    poster="${data.poster || ''}"
+                    alt="${data.title} 3D model"
+                    camera-controls
+                    auto-rotate
+                    shadow-intensity="1.1"
+                    exposure="1.05"
+                    environment-image="neutral"
+                    ar>
+                </model-viewer>`;
+        } else if (data.mediaType === 'video') {
+            modalMedia.innerHTML = `
+                <iframe
+                    src="${data.mediaSrc}"
+                    title="${data.title}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>`;
+        } else {
+            modalMedia.innerHTML = `<img src="${data.mediaSrc}" alt="${data.title}">`;
+        }
+
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        modalMedia.innerHTML = '';
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.project-card, .project-card-trigger').forEach((el) => {
+        el.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            openModal(el.dataset.projectId, el.dataset.mediaOverride || null);
         });
-    }, revealObserverOptions);
-    revealElements.forEach(el => revealObserver.observe(el));
-    // Nav Link Highlighting
-    const navObserverOptions = {
-        threshold: 0.5
-    };
-    const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                navLinks.forEach(link => {
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    } else {
-                        link.classList.remove('active');
-                    }
-                });
-            }
+    });
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
         });
-    }, navObserverOptions);
-    sections.forEach(section => navObserver.observe(section));
-    // --- 7. Form Submission Validation Mock ---
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    // --- 9. Contact Form Feedback ---
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-
-            // Simple visual response for form submission
             const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-
+            const originalHTML = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.style.background = 'var(--accent-tertiary)';
-            submitBtn.innerHTML = `
-                <span>Message Sent Successfully!</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-            `;
+            submitBtn.innerHTML = '<span>Message Ready — Thanks for reaching out! ✓</span>';
             setTimeout(() => {
                 contactForm.reset();
                 submitBtn.disabled = false;
-                submitBtn.style.background = '';
-                submitBtn.innerHTML = originalText;
+                submitBtn.innerHTML = originalHTML;
             }, 3000);
         });
     }
-});
-
-const modal = document.getElementById('project-modal');
-const closeBtn = document.querySelector('.close-btn');
-const modalTitle = document.getElementById('modal-title');
-const modalDescription = document.getElementById('modal-description');
-const mediaContainer = document.getElementById('modal-media-container');
-
-document.querySelectorAll('.project-card').forEach(card => {
-  card.addEventListener('click', (e) => {
-    // If user clicks a github or live link, let the link handle the event instead of launching the modal
-    if (e.target.closest('.project-links')) return;
-
-    e.preventDefault();
-
-    const titleText = card.querySelector('.project-title').innerText;
-    const descriptionText = card.querySelector('.project-description').innerText;
-    const assetPath = card.getAttribute('data-asset');
-
-    // Reset media container content
-    mediaContainer.innerHTML = '';
-
-    // Check file extension to render an Image or 3D Model
-    if (assetPath) {
-      if (assetPath.endsWith('.glb')) {
-        // Insert 3D viewer tag
-        mediaContainer.innerHTML = `
-          <model-viewer src="${assetPath}"
-                        camera-controls
-                        auto-rotate
-                        shadow-intensity="1"
-                        style="width: 100%; height: 350px; background-color: #0d0d17; border-radius: 6px;">
-          </model-viewer>`;
-      } else {
-        // Insert standard image tag
-        mediaContainer.innerHTML = `<img src="${assetPath}" alt="${titleText}" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 6px; margin-bottom: 15px;">`;
-      }
-    }
-
-    // Populate Text Strings
-    modalTitle.innerText = titleText;
-    modalDescription.innerText = descriptionText;
-
-    // Open Window
-    modal.classList.add('active');
-  });
-});
-
-// Close UI Event Triggers
-closeBtn.addEventListener('click', () => modal.classList.remove('active'));
-window.addEventListener('click', (e) => {
-  if (e.target === modal) modal.classList.remove('active');
 });
