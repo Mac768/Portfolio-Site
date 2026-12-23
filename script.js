@@ -286,10 +286,12 @@ document.addEventListener('DOMContentLoaded', () => {
         modalTags.innerHTML = data.tags.map((t) => `<span class="project-tag">${t}</span>`).join('');
         modalFeatures.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join('');
         modalActions.innerHTML = data.links
-            .map(
-                (l) =>
-                    `<a href="${l.href}" target="_blank" rel="noopener noreferrer" class="btn ${l.primary ? 'btn-primary' : 'btn-secondary'}">${l.label} ↗</a>`
-            )
+            .map((l) => {
+                const isExternal = l.href.startsWith('http');
+                const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+                const arrow = isExternal ? ' ↗' : ' →';
+                return `<a href="${l.href}"${targetAttr} class="btn ${l.primary ? 'btn-primary' : 'btn-secondary'}">${l.label}${arrow}</a>`;
+            })
             .join('');
 
         modalMedia.innerHTML = '';
