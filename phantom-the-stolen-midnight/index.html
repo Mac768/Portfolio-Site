@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phantom: The Stolen Midnight — Interactive 3D WebGL Movie</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230b0e1e' stroke='%23f4c95d' stroke-width='2'/%3E%3Cpath d='M20 7C12.5 11 9 19.5 11 29.5c3.5-2.7 6.5-1.5 9 2 2.5-3.5 5.5-4.7 9-2 2-10-1.5-18.5-9-22.5z' fill='%2318203c' stroke='%2372efdd' stroke-width='1.6'/%3E%3Cpolygon points='14.5,19.5 18.5,21.2 15,22.8' fill='%2372efdd'/%3E%3Cpolygon points='25.5,19.5 21.5,21.2 25,22.8' fill='%2372efdd'/%3E%3C/svg%3E" />
+  <meta name="description" content="Explore Phantom: The Stolen Midnight, a 6-stage interactive 3D circular soundstage movie with live Ink and Full Color panels, voiceovers, and 360-degree orbit." />
+  <link rel="canonical" href="https://webdesigner.la/phantom-the-stolen-midnight" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Phantom: The Stolen Midnight" />
+  <meta property="og:url" content="https://webdesigner.la/phantom-the-stolen-midnight" />
+  <meta property="og:title" content="Phantom: The Stolen Midnight — Interactive 3D WebGL Movie" />
+  <meta property="og:description" content="Explore Phantom: The Stolen Midnight, a 6-stage interactive 3D circular soundstage movie with live Ink and Full Color panels, voiceovers, and 360-degree orbit." />
+  <meta property="og:image" content="https://webdesigner.la/phantom-the-stolen-midnight/og_preview.jpg" />
+  <meta property="og:image:secure_url" content="https://webdesigner.la/phantom-the-stolen-midnight/og_preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Phantom: The Stolen Midnight interactive 3D gothic fantasy circular soundstage movie" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Phantom: The Stolen Midnight — Interactive 3D WebGL Movie" />
+  <meta name="twitter:description" content="Explore Phantom: The Stolen Midnight, a 6-stage interactive 3D circular soundstage movie with live Ink and Full Color panels, voiceovers, and 360-degree orbit." />
+  <meta name="twitter:image" content="https://webdesigner.la/phantom-the-stolen-midnight/og_preview.jpg" />
+  <meta name="twitter:image:alt" content="Phantom: The Stolen Midnight interactive 3D gothic fantasy circular soundstage movie" />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://webdesigner.la/phantom-the-stolen-midnight#app",
+        "name": "Phantom: The Stolen Midnight",
+        "url": "https://webdesigner.la/phantom-the-stolen-midnight",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires WebGL and HTML5 audio",
+        "description": "Explore Phantom: The Stolen Midnight, a 6-stage interactive 3D circular soundstage movie with live Ink and Full Color panels, voiceovers, and 360-degree orbit.",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://webdesigner.la/phantom-the-stolen-midnight/og_preview.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://webdesigner.la/phantom-the-stolen-midnight#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://webdesigner.la/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Phantom: The Stolen Midnight",
+            "item": "https://webdesigner.la/phantom-the-stolen-midnight"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Three.js Soundstage Viewport -->
+  <div id="canvas-container" aria-label="Phantom: The Stolen Midnight 3D Movie Viewport"></div>
+
+  <!-- Cinematic Letterbox Vignette Bars -->
+  <div class="letterbox letterbox-top" aria-hidden="true"></div>
+  <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+
+  <!-- Top Navigation & Interactive Controls HUD -->
+  <header class="top-hud">
+    <div class="brand-badge">
+      <div class="brand-crest" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="#f4c95d" stroke-width="1.6" fill="rgba(12,15,34,0.85)" />
+          <path d="M20 7 C12.5 11 9 19.5 11 29.5 C14.5 26.8 17.5 28 20 31.5 C22.5 28 25.5 26.8 29 29.5 C31 19.5 27.5 11 20 7 Z" fill="#18203c" stroke="#72efdd" stroke-width="1.5" />
+          <path d="M14.5 19.5 L18.5 21.2 L15 22.8 Z" fill="#72efdd" />
+          <path d="M25.5 19.5 L21.5 21.2 L25 22.8 Z" fill="#72efdd" />
+          <circle cx="20" cy="26.2" r="2.2" fill="#f4c95d" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="movie-title">Phantom: The Stolen Midnight</h1>
+        <p class="movie-subtitle">6-Stage Interactive 3D Circular Soundstage</p>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <!-- V1 / V2 / UE 5.9 Version Switcher -->
+      <nav class="hud-btn hud-version-pill" aria-label="Movie Version Switcher">
+        <a class="ver-opt" href="./v1/" title="Switch to Version 1 — Classic 3D Storyboard Cut">V1</a>
+        <a class="ver-opt active" href="./" aria-current="page" title="Version 2 — AI Studio Motion Cut">V2</a>
+        <a class="ver-opt" href="./ue5/" title="Watch the Unreal Engine 5.9 Animated Film">UE 5.9 Film</a>
+      </nav>
+
+      <!-- Live Ink / Color / Motion 3-Way Panel Toggle -->
+      <div id="btn-panel-mode" class="hud-btn hud-toggle-pill" role="group" aria-label="Stage Display Mode (Key: C)" title="Switch all 6 stage screens live between Ink, Full Color, and AI Studio Motion (Key: C)">
+        <button class="pill-opt" type="button" data-mode="ink" aria-pressed="false">Ink</button>
+        <button class="pill-opt" type="button" data-mode="color" aria-pressed="false">Color</button>
+        <button class="pill-opt active" type="button" data-mode="motion" aria-pressed="true">Motion</button>
+      </div>
+
+      <!-- Cast Close-Up Cycler -->
+      <button id="btn-cast-closeup" class="hud-btn" type="button" title="Zoom in and cycle through the 3D cast">
+        <span id="cast-closeup-label">3D Cast Close-Up</span>
+      </button>
+
+      <!-- Cinematic Cam vs 360 Orbit Inspect -->
+      <button id="btn-camera-mode" class="hud-btn" type="button" title="Switch between Cinematic Camera and 360-degree Pointer-Drag Orbit Inspect Mode (Key: O)">
+        <span id="camera-mode-label">Cinematic Cam</span>
+      </button>
+
+      <!-- Storyboard & AI Studio Cinema Gallery -->
+      <button id="btn-storyboard-modal" class="hud-btn" type="button" title="Watch the AI Studio trailer and inspect all 6 stages in Ink, Color, or Motion">
+        <span>Cinema &amp; Storyboard</span>
+      </button>
+
+      <!-- Voiceover Studio -->
+      <button id="btn-voice-studio" class="hud-btn hud-btn-accent" type="button" title="Record or upload your own voiceover for any of the 6 scenes">
+        <span>Voiceover Studio</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Orbit Inspect Helper Banner (visible during 360 Orbit Mode) -->
+  <div id="orbit-hint" class="orbit-hint hidden" role="status">
+    <span>360° Orbit Inspect — Drag to rotate, scroll to zoom</span>
+    <button id="btn-reset-orbit" class="orbit-reset-btn" type="button">Reset View</button>
+  </div>
+
+  <!-- Animated Opening Loading Screen & Title Card -->
+  <div id="start-overlay" class="start-overlay" role="dialog" aria-modal="true" aria-labelledby="title-card-heading">
+    <div class="start-card">
+      <div class="start-emblem-wrap">
+        <img id="title-emblem-img" class="title-emblem-img hidden" src="./panels/ink/title_emblem.png" alt="Phantom: The Stolen Midnight emblem" />
+        <div id="title-emblem-fallback" class="title-emblem-fallback" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="66" height="66" fill="none">
+            <circle cx="40" cy="40" r="36" stroke="#f4c95d" stroke-width="2" stroke-dasharray="5 4" fill="rgba(11,14,32,0.9)" />
+            <path d="M40 12 C24 20 18 37 22 57 C29 52 35 55 40 63 C45 55 51 52 58 57 C62 37 56 20 40 12 Z" fill="#171e3a" stroke="#72efdd" stroke-width="2.2" />
+            <polygon points="29,37 37,40 30,43" fill="#72efdd" />
+            <polygon points="51,37 43,40 50,43" fill="#72efdd" />
+            <circle cx="40" cy="51" r="4" fill="#f4c95d" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="start-pill">INTERACTIVE 3D GOTHIC FANTASY MOVIE</div>
+      <h2 id="title-card-heading">Phantom: The Stolen Midnight</h2>
+      <p class="start-tagline">
+        When the Bellkeeper strikes twelve and freezes the kingdom in endless midnight, Phantom must outrun Thorn Jack's haunted vines, break the Mirror Witch's illusions, and shatter the Hollow King's hourglass to bring back time.
+      </p>
+
+      <div class="start-feature-chips">
+        <span class="feature-chip">6 Circular 3D Stages</span>
+        <span class="feature-chip">Live Ink / Color / Motion</span>
+        <span class="feature-chip">Animated 3D Cast &amp; Props</span>
+        <span class="feature-chip">360° Orbit Inspect</span>
+        <span class="feature-chip">Built-In Voiceover Studio</span>
+      </div>
+
+      <!-- Real Asset Load Progress Bar -->
+      <div id="startup-loader" class="startup-loader">
+        <div class="loader-ring-wrap" aria-hidden="true">
+          <div class="loader-ring"></div>
+          <div class="loader-ring loader-ring-inner"></div>
+          <span class="loader-roman">XII</span>
+        </div>
+        <div class="loader-text-group">
+          <div class="loader-status" id="loader-status-text">Preparing Midnight Soundstage… (0%)</div>
+          <div class="loader-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loader-progressbar">
+            <div class="loader-bar-fill" id="loader-bar-fill" style="width: 4%;"></div>
+          </div>
+          <div class="loader-subtext" id="loader-subtext">Loading 3D models, Ink &amp; Color panels, Motion video clips, and dialogue cues…</div>
+        </div>
+      </div>
+
+      <div class="start-buttons hidden" id="start-buttons-group">
+        <button id="btn-start-movie" class="btn-primary-xl" type="button">
+          <span>▶</span> Play 3D Movie
+        </button>
+        <button id="btn-explore-start" class="btn-secondary-xl" type="button">
+          <span>360°</span> Explore Soundstage
+        </button>
+        <button id="btn-open-recorder-start" class="btn-secondary-xl" type="button">
+          <span>🎙</span> Voiceover Studio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Title-Only End Credits Overlay (Stage 6 Finale) -->
+  <div id="credits-overlay" class="credits-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <div class="credits-card">
+      <div class="credits-sun-glow" aria-hidden="true"></div>
+      <div class="start-pill">THE KINGDOM IS SAVED • FIN</div>
+      <h2 id="credits-title">Phantom: The Stolen Midnight</h2>
+      <p class="credits-summary">
+        Time moves across the kingdom once again. Golden sunrise spills over every rooftop as Phantom glides above the town—guardian of the magical kingdom.
+      </p>
+      <div class="credits-divider" aria-hidden="true"></div>
+      <p class="credits-fin">THE END</p>
+      <div class="credits-actions">
+        <button id="btn-credits-replay" class="btn-primary-xl" type="button">▶ Replay Movie</button>
+        <button id="btn-credits-explore" class="btn-secondary-xl" type="button">360° Inspect Stages</button>
+        <button id="btn-credits-studio" class="btn-secondary-xl" type="button">🎙 Record Voiceover</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Scene Context Card (Top-Left) -->
+  <aside class="scene-info-card" id="scene-info-card">
+    <div class="scene-step-pill" id="scene-step-pill">STAGE 1 OF 6</div>
+    <h2 id="scene-heading">1. The Clock Tower</h2>
+    <p id="scene-note-badge" class="scene-note-badge">The Bellkeeper rings twelve at the Clock Tower as Phantom races to stop time from freezing.</p>
+    <button id="btn-show-credits" class="scene-credits-btn hidden" type="button">View End Credits</button>
+  </aside>
+
+  <!-- Synchronized Dialogue Subtitles Bar (WCAG AA+ Contrast) -->
+  <section class="subtitle-container" aria-live="polite">
+    <div class="speaker-tag" id="speaker-tag">NARRATOR</div>
+    <p class="subtitle-text" id="subtitle-text">
+      As the town clock nears midnight, a shadowed thief reaches into the belfry to steal the Midnight Bell.
+    </p>
+  </section>
+
+  <!-- Bottom Transport, 6-Stage Scrubber & Audio Mix Bar -->
+  <footer class="bottom-hud">
+    <div class="transport-controls">
+      <button id="btn-prev" class="icon-btn" type="button" title="Previous Stage (Left Arrow)" aria-label="Previous Stage">⏮</button>
+      <button id="btn-play-pause" class="play-btn" type="button" title="Play / Pause Movie (Spacebar)">
+        <span id="play-icon">▶</span>
+        <span id="play-label">Play</span>
+      </button>
+      <button id="btn-next" class="icon-btn" type="button" title="Next Stage (Right Arrow)" aria-label="Next Stage">⏭</button>
+      <button id="btn-replay-scene" class="icon-btn" type="button" title="Replay Current Stage" aria-label="Replay Current Stage">↻</button>
+    </div>
+
+    <!-- 6-Stage Circular Storyboard Scrubber -->
+    <div class="timeline-strip" id="timeline-strip" role="tablist" aria-label="6 Movie Stages">
+      <button class="scene-thumb active" data-scene="0" type="button" role="tab" aria-selected="true">
+        <span class="thumb-num">1</span>
+        <span class="thumb-title">Clock Tower</span>
+      </button>
+      <button class="scene-thumb" data-scene="1" type="button" role="tab" aria-selected="false">
+        <span class="thumb-num">2</span>
+        <span class="thumb-title">Haunted Forest</span>
+      </button>
+      <button class="scene-thumb" data-scene="2" type="button" role="tab" aria-selected="false">
+        <span class="thumb-num">3</span>
+        <span class="thumb-title">Mirror Castle</span>
+      </button>
+      <button class="scene-thumb" data-scene="3" type="button" role="tab" aria-selected="false">
+        <span class="thumb-num">4</span>
+        <span class="thumb-title">Hollow Throne</span>
+      </button>
+      <button class="scene-thumb" data-scene="4" type="button" role="tab" aria-selected="false">
+        <span class="thumb-num">5</span>
+        <span class="thumb-title">Final Battle</span>
+      </button>
+      <button class="scene-thumb" data-scene="5" type="button" role="tab" aria-selected="false">
+        <span class="thumb-num">6</span>
+        <span class="thumb-title">Kingdom Saved</span>
+      </button>
+    </div>
+
+    <!-- Audio Mix Sliders -->
+    <div class="audio-controls">
+      <label class="vol-control" title="Dialogue Voiceover Volume">
+        <span>Voice</span>
+        <input type="range" id="voice-volume" min="0" max="1" step="0.05" value="1" aria-label="Voiceover Volume" />
+      </label>
+      <label class="vol-control" title="Gothic Soundtrack and Sound Effects Volume">
+        <span>Score</span>
+        <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.36" aria-label="Music and SFX Volume" />
+      </label>
+    </div>
+  </footer>
+
+  <!-- Modal 1: In-Browser Voiceover Recording Studio (MediaRecorder + IndexedDB) -->
+  <dialog id="voice-studio-modal" class="studio-modal">
+    <div class="modal-header">
+      <div>
+        <h2>Voiceover Recording Studio</h2>
+        <p>Every stage includes a full multi-character soundtrack. Record your own voice right in the browser or upload audio for any of the 6 stages—saved locally in IndexedDB.</p>
+      </div>
+      <button id="btn-close-voice-studio" class="close-modal-btn" type="button" aria-label="Close Voiceover Studio">✕</button>
+    </div>
+
+    <div class="studio-body">
+      <div class="studio-mode-bar">
+        <span class="mode-label">Playback Source:</span>
+        <label class="radio-pill">
+          <input type="radio" name="vo-mode" value="auto" checked />
+          <span>Custom Recording (when saved) + Cast Voices</span>
+        </label>
+        <label class="radio-pill">
+          <input type="radio" name="vo-mode" value="tts" />
+          <span>Browser Speech Fallback</span>
+        </label>
+      </div>
+
+      <div id="studio-scene-list" class="studio-scene-list">
+        <!-- Populated dynamically by app.js for Stages 1-6 -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 2: 6-Stage Storyboard & AI Studio Cinema Gallery (Live Ink / Color / Motion) -->
+  <dialog id="storyboard-modal" class="studio-modal gallery-modal">
+    <div class="modal-header">
+      <div>
+        <h2>Phantom: The Stolen Midnight — Cinema &amp; Storyboard</h2>
+        <p>Watch the AI Studio movie clips or switch live between inked linework, full-color paintings, and motion clips.</p>
+      </div>
+      <div class="modal-header-actions">
+        <div id="btn-modal-panel-mode" class="hud-btn hud-toggle-pill" role="group" aria-label="Gallery Display Mode">
+          <button class="pill-opt" type="button" data-mode="ink" aria-pressed="false">Ink</button>
+          <button class="pill-opt" type="button" data-mode="color" aria-pressed="false">Color</button>
+          <button class="pill-opt active" type="button" data-mode="motion" aria-pressed="true">Motion</button>
+        </div>
+        <button id="btn-close-storyboard-modal" class="close-modal-btn" type="button" aria-label="Close Cinema and Storyboard Gallery">✕</button>
+      </div>
+    </div>
+
+    <div class="gallery-body">
+      <div id="cinema-trailer-wrap" class="cinema-trailer-wrap hidden">
+        <div class="cinema-trailer-header">
+          <span class="studio-badge custom">AI STUDIO FEATURE TRAILER</span>
+          <span class="cinema-trailer-caption">Full 6-stage animated highlight reel (audio plays cleanly here while 3D stage audio pauses)</span>
+        </div>
+        <video id="cinema-trailer-video" class="cinema-trailer-video" controls playsinline preload="none" poster="./panels/color/panel_5.png" src="./videos/trailer.mp4"></video>
+      </div>
+      <div id="storyboard-grid" class="storyboard-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

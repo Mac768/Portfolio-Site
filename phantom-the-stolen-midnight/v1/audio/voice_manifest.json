@@ -1,0 +1,374 @@
+{
+  "title": "Phantom: The Stolen Midnight",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-21T23:37:15.336459+00:00",
+  "engine": "qwen3-tts-1.7b-colab-pro-plus",
+  "models": [
+    "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  ],
+  "colabAccelerator": "A100",
+  "mastering": {
+    "targetLufs": -16.0,
+    "maxTruePeakDbtp": -1.5,
+    "sampleRateHz": 48000,
+    "channels": 2,
+    "codec": "mp3",
+    "bitrateKbps": 192,
+    "qaGateProfile": "speech"
+  },
+  "totalDurationSec": 100.08,
+  "sceneCount": 6,
+  "characters": {
+    "narrator": {
+      "id": "narrator",
+      "name": "Narrator",
+      "role": "Warm gothic storyteller",
+      "pan": 0.0
+    },
+    "phantom": {
+      "id": "phantom",
+      "name": "Phantom",
+      "role": "Agile heroic youth vigilante",
+      "pan": -0.18
+    },
+    "scarecrow": {
+      "id": "scarecrow",
+      "name": "Pumpkin Scarecrow",
+      "role": "Raspy theatrical Halloween trickster",
+      "pan": 0.2
+    },
+    "mirror_queen": {
+      "id": "mirror_queen",
+      "name": "Mirror Queen",
+      "role": "Cool regal icy monarch",
+      "pan": 0.18
+    },
+    "shadow_king": {
+      "id": "shadow_king",
+      "name": "Shadow Crown King",
+      "role": "Deep resonant booming villain",
+      "pan": 0.16
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "slug": "scene_1",
+      "title": "1. The Stolen Bell",
+      "shortTitle": "The Stolen Bell",
+      "file": "scene_1.mp3",
+      "audioUrl": "./audio/scene_1.mp3",
+      "durationSec": 16.848,
+      "durationMs": 16848,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 192,
+      "bytes": 404973,
+      "lufs": -16.29,
+      "truePeakDbtp": -2.35,
+      "lraLu": 1.9,
+      "dcOffset": 2e-06,
+      "hissPct": 0.0,
+      "qaGate": {
+        "profile": "speech",
+        "passed": true,
+        "verdict": "PASS",
+        "failures": [],
+        "warnings": []
+      },
+      "lines": [
+        {
+          "id": "s1_l1",
+          "characterId": "narrator",
+          "speaker": "Narrator",
+          "startSec": 0.35,
+          "endSec": 7.019,
+          "text": "At the stroke of midnight, high above the sleeping town, a hooded shadow climbs the old clock tower."
+        },
+        {
+          "id": "s1_l2",
+          "characterId": "shadow_king",
+          "speaker": "Shadow Thief",
+          "startSec": 7.469,
+          "endSec": 11.86,
+          "text": "One last chime... and midnight belongs to me!"
+        },
+        {
+          "id": "s1_l3",
+          "characterId": "phantom",
+          "speaker": "Phantom",
+          "startSec": 12.26,
+          "endSec": 16.156,
+          "text": "Hey! Drop that bell! You're not stealing midnight on my watch!"
+        }
+      ],
+      "teleprompter": "NARRATOR: At the stroke of midnight, high above the sleeping town, a hooded shadow climbs the old clock tower.\nSHADOW THIEF: One last chime... and midnight belongs to me!\nPHANTOM: Hey! Drop that bell! You're not stealing midnight on my watch!"
+    },
+    {
+      "id": 2,
+      "slug": "scene_2",
+      "title": "2. The Briar Ambush",
+      "shortTitle": "The Briar Ambush",
+      "file": "scene_2.mp3",
+      "audioUrl": "./audio/scene_2.mp3",
+      "durationSec": 17.496,
+      "durationMs": 17496,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 192,
+      "bytes": 420525,
+      "lufs": -16.27,
+      "truePeakDbtp": -2.29,
+      "lraLu": 4.1,
+      "dcOffset": 1e-06,
+      "hissPct": 0.0,
+      "qaGate": {
+        "profile": "speech",
+        "passed": true,
+        "verdict": "PASS",
+        "failures": [],
+        "warnings": []
+      },
+      "lines": [
+        {
+          "id": "s2_l1",
+          "characterId": "narrator",
+          "speaker": "Narrator",
+          "startSec": 0.3,
+          "endSec": 5.3,
+          "text": "Across the moonlit rooftops, wicked thorny vines erupt from the dark!"
+        },
+        {
+          "id": "s2_l2",
+          "characterId": "scarecrow",
+          "speaker": "Pumpkin Scarecrow",
+          "startSec": 5.65,
+          "endSec": 13.645,
+          "text": "Heh-heh-heh! Going somewhere, little ghost? My briars love catching midnight trespassers!"
+        },
+        {
+          "id": "s2_l3",
+          "characterId": "phantom",
+          "speaker": "Phantom",
+          "startSec": 13.995,
+          "endSec": 16.811,
+          "text": "Nice try, Pumpkin! You'll have to aim higher than that!"
+        }
+      ],
+      "teleprompter": "NARRATOR: Across the moonlit rooftops, wicked thorny vines erupt from the dark!\nPUMPKIN SCARECROW: Heh-heh-heh! Going somewhere, little ghost? My briars love catching midnight trespassers!\nPHANTOM: Nice try, Pumpkin! You'll have to aim higher than that!"
+    },
+    {
+      "id": 3,
+      "slug": "scene_3",
+      "title": "3. Twin Mirrors of the Queen",
+      "shortTitle": "Twin Mirrors of the Queen",
+      "file": "scene_3.mp3",
+      "audioUrl": "./audio/scene_3.mp3",
+      "durationSec": 16.464,
+      "durationMs": 16464,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 192,
+      "bytes": 395757,
+      "lufs": -16.35,
+      "truePeakDbtp": -2.35,
+      "lraLu": 1.9,
+      "dcOffset": 2e-06,
+      "hissPct": 0.0,
+      "qaGate": {
+        "profile": "speech",
+        "passed": true,
+        "verdict": "PASS",
+        "failures": [],
+        "warnings": []
+      },
+      "lines": [
+        {
+          "id": "s3_l1",
+          "characterId": "narrator",
+          "speaker": "Narrator",
+          "startSec": 0.35,
+          "endSec": 4.716,
+          "text": "Deep in the silver hall, the Mirror Queen summons twin illusions."
+        },
+        {
+          "id": "s3_l2",
+          "characterId": "mirror_queen",
+          "speaker": "Mirror Queen",
+          "startSec": 5.116,
+          "endSec": 10.942,
+          "text": "Look closely, Phantom. Which shadow is real, and which one traps you forever?"
+        },
+        {
+          "id": "s3_l3",
+          "characterId": "phantom",
+          "speaker": "Phantom",
+          "startSec": 11.392,
+          "endSec": 15.788,
+          "text": "Easy. The left glass is cracked, Your Majesty. Your trick won't hold me!"
+        }
+      ],
+      "teleprompter": "NARRATOR: Deep in the silver hall, the Mirror Queen summons twin illusions.\nMIRROR QUEEN: Look closely, Phantom. Which shadow is real, and which one traps you forever?\nPHANTOM: Easy. The left glass is cracked, Your Majesty. Your trick won't hold me!"
+    },
+    {
+      "id": 4,
+      "slug": "scene_4",
+      "title": "4. The Shadow King's Hourglass",
+      "shortTitle": "The Shadow King's Hourglass",
+      "file": "scene_4.mp3",
+      "audioUrl": "./audio/scene_4.mp3",
+      "durationSec": 16.872,
+      "durationMs": 16872,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 192,
+      "bytes": 405549,
+      "lufs": -16.29,
+      "truePeakDbtp": -2.35,
+      "lraLu": 3.6,
+      "dcOffset": 3e-06,
+      "hissPct": 0.0,
+      "qaGate": {
+        "profile": "speech",
+        "passed": true,
+        "verdict": "PASS",
+        "failures": [],
+        "warnings": []
+      },
+      "lines": [
+        {
+          "id": "s4_l1",
+          "characterId": "narrator",
+          "speaker": "Narrator",
+          "startSec": 0.35,
+          "endSec": 5.309,
+          "text": "At the summit, the Shadow Crown King lifts the stolen Midnight Hourglass."
+        },
+        {
+          "id": "s4_l2",
+          "characterId": "shadow_king",
+          "speaker": "Shadow Crown King",
+          "startSec": 5.759,
+          "endSec": 12.749,
+          "text": "Behold! With this glass turned, midnight freezes forever, and dawn shall never rise!"
+        },
+        {
+          "id": "s4_l3",
+          "characterId": "phantom",
+          "speaker": "Phantom",
+          "startSec": 13.199,
+          "endSec": 16.178,
+          "text": "Not while I'm standing here. Hand over the hourglass, King!"
+        }
+      ],
+      "teleprompter": "NARRATOR: At the summit, the Shadow Crown King lifts the stolen Midnight Hourglass.\nSHADOW CROWN KING: Behold! With this glass turned, midnight freezes forever, and dawn shall never rise!\nPHANTOM: Not while I'm standing here. Hand over the hourglass, King!"
+    },
+    {
+      "id": 5,
+      "slug": "scene_5",
+      "title": "5. Shattering Midnight",
+      "shortTitle": "Shattering Midnight",
+      "file": "scene_5.mp3",
+      "audioUrl": "./audio/scene_5.mp3",
+      "durationSec": 14.64,
+      "durationMs": 14640,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 192,
+      "bytes": 351981,
+      "lufs": -16.36,
+      "truePeakDbtp": -2.28,
+      "lraLu": 4.2,
+      "dcOffset": 6e-06,
+      "hissPct": 0.0,
+      "qaGate": {
+        "profile": "speech",
+        "passed": true,
+        "verdict": "PASS",
+        "failures": [],
+        "warnings": []
+      },
+      "lines": [
+        {
+          "id": "s5_l1",
+          "characterId": "phantom",
+          "speaker": "Phantom",
+          "startSec": 0.25,
+          "endSec": 2.047,
+          "text": "Time's up! Break the spell!"
+        },
+        {
+          "id": "s5_l2",
+          "characterId": "shadow_king",
+          "speaker": "Shadow Crown King",
+          "startSec": 2.327,
+          "endSec": 5.385,
+          "text": "No! Stay back from the glass!"
+        },
+        {
+          "id": "s5_l3",
+          "characterId": "narrator",
+          "speaker": "Narrator",
+          "startSec": 5.735,
+          "endSec": 13.964,
+          "text": "Phantom lunges straight into the hourglass! The cursed glass shatters, and glowing sands of time burst free across the sky!"
+        }
+      ],
+      "teleprompter": "PHANTOM: Time's up! Break the spell!\nSHADOW CROWN KING: No! Stay back from the glass!\nNARRATOR: Phantom lunges straight into the hourglass! The cursed glass shatters, and glowing sands of time burst free across the sky!"
+    },
+    {
+      "id": 6,
+      "slug": "scene_6",
+      "title": "6. Dawn Over the Town",
+      "shortTitle": "Dawn Over the Town",
+      "file": "scene_6.mp3",
+      "audioUrl": "./audio/scene_6.mp3",
+      "durationSec": 17.76,
+      "durationMs": 17760,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 192,
+      "bytes": 426861,
+      "lufs": -16.29,
+      "truePeakDbtp": -2.31,
+      "lraLu": 2.6,
+      "dcOffset": 1e-06,
+      "hissPct": 0.0,
+      "qaGate": {
+        "profile": "speech",
+        "passed": true,
+        "verdict": "PASS",
+        "failures": [],
+        "warnings": []
+      },
+      "lines": [
+        {
+          "id": "s6_l1",
+          "characterId": "narrator",
+          "speaker": "Narrator",
+          "startSec": 0.4,
+          "endSec": 8.244,
+          "text": "At last, the old clock tower chimes again. Golden sunlight spills across the waking rooftops, and midnight's spell is broken."
+        },
+        {
+          "id": "s6_l2",
+          "characterId": "phantom",
+          "speaker": "Phantom",
+          "startSec": 8.694,
+          "endSec": 11.999,
+          "text": "Another night saved. See you at the next sunrise, town!"
+        },
+        {
+          "id": "s6_l3",
+          "characterId": "narrator",
+          "speaker": "Narrator",
+          "startSec": 12.449,
+          "endSec": 16.879,
+          "text": "High above the morning sky, Phantom glides home victorious."
+        }
+      ],
+      "teleprompter": "NARRATOR: At last, the old clock tower chimes again. Golden sunlight spills across the waking rooftops, and midnight's spell is broken.\nPHANTOM: Another night saved. See you at the next sunrise, town!\nNARRATOR: High above the morning sky, Phantom glides home victorious."
+    }
+  ]
+}

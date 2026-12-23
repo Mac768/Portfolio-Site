@@ -623,22 +623,25 @@ header {
 
 .spotlight-switcher {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
     padding: 0.75rem;
     border-top: 1px solid var(--border-subtle);
 }
 
 .model-switch {
-    padding: 0.62rem 0.9rem;
+    padding: 0.56rem 0.55rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
     background: transparent;
     color: var(--text-secondary);
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.71rem;
     font-weight: 500;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: all 0.25s ease;
 }
 
@@ -1476,6 +1479,10 @@ footer {
     .form-row,
     .flagship-mini-row {
         grid-template-columns: 1fr;
+    }
+
+    .spotlight-switcher {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .flagship-hero-card {

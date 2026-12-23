@@ -1,6 +1,43 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Project Catalog (Single source of truth for rich Case Study Modal) ---
     const PROJECTS = {
+        'stolen-midnight': {
+            title: 'Phantom: The Stolen Midnight — Interactive 3D Stage & UE 5.9 Film',
+            tags: ['Three.js', 'Unreal Engine 5.9', 'Animated GLB', 'Voice & Score'],
+            description:
+                'A 6-stage interactive circular 3D soundstage and matching 92-second Unreal Engine 5.9 animated short film. Viewers orbit a rotating gothic ring in WebGL, switch all six stage screens live between Ink linework, Full Color paintings, and Motion clips, inspect the animated 3D cast up close, or jump straight into the 24fps UE 5.9 film with captions and custom music.',
+            highlights: [
+                '6-stage circular Three.js soundstage with 360-degree Orbit Inspect, 3D Cast Close-Ups, and built-in Voiceover Studio',
+                'Live Ink / Full Color / Motion 3-way switcher plus preserved V1 Classic Storyboard Cut',
+                '92-second Unreal Engine 5.9 animated short film (1280×720 @ 24fps, 2,208 frames, -15.58 LUFS stereo score & voice acting)',
+                'All 5 animated hero and villain characters exported as web-ready GLB models (1.0–3.3 MB each)'
+            ],
+            mediaType: 'image',
+            mediaSrc: 'assets/images/ue5-phantom-six-scenes.webp',
+            links: [
+                { label: 'Launch 3D Circular Stage', href: 'phantom-the-stolen-midnight/', primary: true },
+                { label: 'Watch UE 5.9 Short Film', href: 'phantom-the-stolen-midnight/ue5/', primary: false }
+            ]
+        },
+        'phantom-villains': {
+            title: 'Phantom Villains — Concept Art to Rigged UE 5.9 Cast',
+            tags: ['Character Design', 'Blender 5.2', 'Unreal Engine 5.9', 'PBR'],
+            description:
+                'Turning an original 2×2 villain concept sheet (The Hollow King, Mirror Witch, Thorn Jack, and The Bellkeeper) into four fully rigged 53-bone Unreal Engine 5.9 characters and lightweight animated WebGL models — built with clean PBR materials, zero fused geometry, and verified in live Unreal Engine gameplay.',
+            highlights: [
+                'Full character pipeline from original 2D concept art → front/back turnarounds → Blender 5.2 PBR assembly',
+                'Shared 53-bone Unreal Engine 5.9 Mannequin skeleton with 5-finger articulated hands and zero unweighted vertices',
+                'Live Unreal Engine 5.9 Play-In-Editor movement, retargeting, and lighting verification',
+                'Exported animated GLB rigs ready to orbit directly in the browser hero viewport'
+            ],
+            mediaType: 'glb',
+            mediaSrc: 'assets/images/shadow_king.glb',
+            poster: 'assets/images/villains-3d-roster.webp',
+            links: [
+                { label: 'View 3D Cast Sheet', href: 'assets/images/villains-3d-roster.webp', primary: true },
+                { label: 'Original 2D Concept Art', href: 'assets/images/phantom-villains-concept.webp', primary: false }
+            ]
+        },
         phantom: {
             title: 'PHANTOM — 2D-to-3D Animation Studio',
             tags: ['Blender 5.2', 'Cycles', 'GSAP / Canvas', 'GLB Rig'],

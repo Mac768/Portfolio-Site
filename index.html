@@ -110,7 +110,7 @@
 
                     <div class="hero-meta">
                         <div class="meta-item">
-                            <span class="meta-value">04</span>
+                            <span class="meta-value">06</span>
                             <span class="meta-label">Featured Studies</span>
                         </div>
                         <div class="meta-divider"></div>
@@ -134,16 +134,17 @@
                                 <span class="status-led"></span>
                                 LIVE 3D VIEWPORT
                             </span>
-                            <span class="spotlight-file" id="hero-model-file">phantom_animated.glb</span>
+                            <span class="spotlight-file" id="hero-model-file">phantom.glb</span>
                         </div>
 
                         <div class="spotlight-viewport">
                             <model-viewer
                                 id="hero-model-viewer"
-                                src="assets/images/phantom_animated.glb"
+                                src="assets/images/phantom.glb"
                                 poster="assets/images/phantom-poster.jpg"
-                                alt="Interactive 3D character model from PHANTOM studio"
+                                alt="Interactive animated 3D character model from PHANTOM studio"
                                 camera-controls
+                                autoplay
                                 auto-rotate
                                 auto-rotate-delay="400"
                                 rotation-per-second="18deg"
@@ -156,8 +157,20 @@
                         </div>
 
                         <div class="spotlight-switcher" role="group" aria-label="Switch hero 3D model">
-                            <button class="model-switch active" data-src="assets/images/phantom_animated.glb" data-file="phantom_animated.glb" data-poster="assets/images/phantom-poster.jpg" data-caption="PHANTOM — Rigged 3D Hero">
+                            <button class="model-switch active" data-src="assets/images/phantom.glb" data-file="phantom.glb" data-poster="assets/images/phantom-poster.jpg" data-caption="PHANTOM — Animated 3D Hero">
                                 PHANTOM
+                            </button>
+                            <button class="model-switch" data-src="assets/images/shadow_king.glb" data-file="shadow_king.glb" data-poster="assets/images/villains-3d-roster.webp" data-caption="The Hollow King — Rigged 3D Boss">
+                                Hollow King
+                            </button>
+                            <button class="model-switch" data-src="assets/images/mirror_queen.glb" data-file="mirror_queen.glb" data-poster="assets/images/villains-3d-roster.webp" data-caption="Mirror Witch — Rigged 3D Villain">
+                                Mirror Witch
+                            </button>
+                            <button class="model-switch" data-src="assets/images/pumpkin_scarecrow.glb" data-file="pumpkin_scarecrow.glb" data-poster="assets/images/villains-3d-roster.webp" data-caption="Thorn Jack — Rigged 3D Villain">
+                                Thorn Jack
+                            </button>
+                            <button class="model-switch" data-src="assets/images/bellkeeper.glb" data-file="bellkeeper.glb" data-poster="assets/images/villains-3d-roster.webp" data-caption="The Bellkeeper — Rigged 3D Villain">
+                                Bellkeeper
                             </button>
                             <button class="model-switch" data-src="assets/images/toydoll4.glb" data-file="toydoll4.glb" data-poster="assets/images/p2finalg.png" data-caption="Quasi-Object — Blender Study">
                                 Quasi-Object
@@ -168,27 +181,34 @@
             </div>
         </section>
 
-        <!-- Featured Flagship Case Study: PHANTOM -->
+        <!-- Featured Flagship Case Study: Phantom: The Stolen Midnight -->
         <section id="featured" class="section reveal">
             <div class="section-header left-align">
-                <span class="section-eyebrow">01 / Flagship Studio Project</span>
-                <h2 class="section-title">PHANTOM — 2D-to-3D AI Animation Studio</h2>
+                <span class="section-eyebrow">01 / Flagship Studio Release</span>
+                <h2 class="section-title">Phantom: The Stolen Midnight</h2>
                 <p class="section-lead">
-                    An end-to-end stylized animation pipeline uniting a frame-locked 2D Canvas/GSAP short film with a path-traced 3D Blender Cycles master, custom Z-sweep ghost shaders, and multi-round visual critic QA.
+                    A 6-stage interactive rotating 3D circular soundstage in Three.js paired with a 92-second Unreal Engine 5.9 animated short film, 5 rigged animated characters, and live Ink / Color / Motion stage switching.
                 </p>
+                <div class="hero-actions" style="margin-top: 1.5rem; margin-bottom: 0;">
+                    <a href="phantom-the-stolen-midnight/" class="btn btn-primary">
+                        <span>Launch 3D Circular Stage</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                    <a href="phantom-the-stolen-midnight/ue5/" class="btn btn-secondary">Watch UE 5.9 Short Film</a>
+                </div>
             </div>
 
             <div class="flagship-grid">
-                <div class="flagship-hero-card project-card-trigger" data-project-id="phantom">
-                    <img src="assets/images/phantom-poster.jpg" alt="PHANTOM 3D Bullet-Time Orbit Poster" class="flagship-img">
+                <div class="flagship-hero-card project-card-trigger" data-project-id="stolen-midnight" data-media-override="assets/images/ue5-phantom-poster.jpg">
+                    <img src="assets/images/ue5-phantom-poster.jpg" alt="Phantom: The Stolen Midnight Unreal Engine 5.9 film hero poster" class="flagship-img">
                     <div class="flagship-overlay">
-                        <span class="badge-coral">Flagship 3D Master</span>
+                        <span class="badge-coral">UE 5.9 Film &amp; 3D Stage</span>
                         <div class="flagship-overlay-bottom">
                             <div>
-                                <h3>Bullet-Time Orbit &amp; Phase Sweep</h3>
-                                <p>1920×1080 @ 24fps · 9 Timeline Cameras · -14 LUFS Soundtrack</p>
+                                <h3>The Stolen Midnight</h3>
+                                <p>92s @ 24fps · 2,208 Frames · 6-Stage Three.js Soundstage</p>
                             </div>
-                            <button class="btn-icon-round" aria-label="Inspect PHANTOM case study">
+                            <button class="btn-icon-round" aria-label="Inspect Stolen Midnight case study">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                             </button>
                         </div>
@@ -196,28 +216,28 @@
                 </div>
 
                 <div class="flagship-side-stack">
-                    <div class="flagship-mini-card project-card-trigger" data-project-id="phantom" data-media-override="assets/images/phantom-phase-sweep.webp">
-                        <img src="assets/images/phantom-phase-sweep.webp" alt="Ghost Z-Sweep Phase Transformation animated loop">
+                    <div class="flagship-mini-card project-card-trigger" data-project-id="stolen-midnight" data-media-override="assets/images/stolen-midnight-3way-modes.webp">
+                        <img src="assets/images/stolen-midnight-3way-modes.webp" alt="Ink, Full Color, and Motion 3-way stage mode comparison">
                         <div class="mini-caption">
-                            <span class="mono-tag">SHADER LOOP</span>
-                            <span>Z-Sweep Phase Transformation</span>
+                            <span class="mono-tag">3-WAY STAGE</span>
+                            <span>Ink / Full Color / Motion</span>
                         </div>
                     </div>
 
                     <div class="flagship-mini-row">
-                        <div class="flagship-mini-card project-card-trigger" data-project-id="phantom" data-media-override="assets/images/phantom-progression.webp">
-                            <img src="assets/images/phantom-progression.webp" alt="2D to 3D curriculum progression">
+                        <div class="flagship-mini-card project-card-trigger" data-project-id="stolen-midnight" data-media-override="assets/images/ue5-phantom-six-scenes.webp">
+                            <img src="assets/images/ue5-phantom-six-scenes.webp" alt="Six-scene Unreal Engine 5.9 film grid">
                             <div class="mini-caption">
-                                <span class="mono-tag">PIPELINE</span>
-                                <span>2D → 3D Progression</span>
+                                <span class="mono-tag">UE 5.9</span>
+                                <span>6-Scene Film Grid</span>
                             </div>
                         </div>
 
-                        <div class="flagship-mini-card project-card-trigger" data-project-id="phantom" data-media-override="assets/images/phantom-qa.webp">
-                            <img src="assets/images/phantom-qa.webp" alt="Four rounds of visual critic QA contact sheets">
+                        <div class="flagship-mini-card project-card-trigger" data-project-id="phantom-villains" data-media-override="assets/images/hollow-king-ue5-live.webp">
+                            <img src="assets/images/hollow-king-ue5-live.webp" alt="The Hollow King live in Unreal Engine 5.9 Play-In-Editor">
                             <div class="mini-caption">
-                                <span class="mono-tag">QA CRITIC</span>
-                                <span>4-Round Visual Debug</span>
+                                <span class="mono-tag">LIVE PIE</span>
+                                <span>Hollow King in UE 5.9</span>
                             </div>
                         </div>
                     </div>
@@ -230,22 +250,68 @@
             <div class="section-header">
                 <span class="section-eyebrow">02 / Selected Archive</span>
                 <h2 class="section-title">Case Studies &amp; Experiments</h2>
-                <p class="section-lead">From pixel-level image deconstruction to mutable 3D sculptures and time-based interactivity.</p>
+                <p class="section-lead">From pixel-level image deconstruction to mutable 3D sculptures, rigged Unreal Engine casts, and interactive short films.</p>
             </div>
 
             <div class="projects-filter" role="tablist" aria-label="Filter projects by discipline">
-                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Works (04)</button>
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Works (06)</button>
                 <button class="filter-btn" data-filter="2d" role="tab" aria-selected="false">2D Image Editing</button>
                 <button class="filter-btn" data-filter="3d" role="tab" aria-selected="false">3D &amp; Quasi-Object</button>
                 <button class="filter-btn" data-filter="4d" role="tab" aria-selected="false">4D Time-Based &amp; Motion</button>
             </div>
 
             <div class="projects-grid">
-                <!-- Card 01: PHANTOM -->
+                <!-- Card 01: Phantom: The Stolen Midnight -->
+                <article class="project-card" data-project-id="stolen-midnight" data-category="3d 4d">
+                    <div class="project-image-wrapper">
+                        <img src="assets/images/stolen-midnight-stage5.webp" alt="Phantom: The Stolen Midnight 6-stage circular 3D soundstage" class="project-image">
+                        <span class="project-index">01</span>
+                        <span class="project-kind">3D / UE5</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-tags">
+                            <span class="project-tag">Three.js</span>
+                            <span class="project-tag">Unreal Engine 5.9</span>
+                            <span class="project-tag">3D Film</span>
+                        </div>
+                        <h3 class="project-title">Phantom: The Stolen Midnight</h3>
+                        <p class="project-description">
+                            A 6-stage interactive rotating 3D circular soundstage with live Ink, Color, and Motion panels — paired with a 92-second Unreal Engine 5.9 animated short film.
+                        </p>
+                        <div class="project-footer">
+                            <span class="card-cta">Launch 3D Stage &amp; Film →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 02: Phantom Villains — 3D Cast -->
+                <article class="project-card" data-project-id="phantom-villains" data-category="2d 3d">
+                    <div class="project-image-wrapper">
+                        <img src="assets/images/villains-3d-roster.webp" alt="Phantom Villains 3D PBR cast: Hollow King, Mirror Witch, Thorn Jack, and Bellkeeper" class="project-image">
+                        <span class="project-index">02</span>
+                        <span class="project-kind">2D → 3D</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-tags">
+                            <span class="project-tag">Character Design</span>
+                            <span class="project-tag">Blender 5.2</span>
+                            <span class="project-tag">UE 5.9 Rigging</span>
+                        </div>
+                        <h3 class="project-title">Phantom Villains — 3D Cast</h3>
+                        <p class="project-description">
+                            Four original villains — Hollow King, Mirror Witch, Thorn Jack, and Bellkeeper — taken from a 2D concept sheet to rigged 53-bone UE 5.9 characters and live GLB models.
+                        </p>
+                        <div class="project-footer">
+                            <span class="card-cta">Inspect 3D Cast →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 03: PHANTOM Studio -->
                 <article class="project-card" data-project-id="phantom" data-category="3d 4d">
                     <div class="project-image-wrapper">
                         <img src="assets/images/phantom-poster.jpg" alt="PHANTOM 2D-to-3D Animation Studio poster" class="project-image">
-                        <span class="project-index">01</span>
+                        <span class="project-index">03</span>
                         <span class="project-kind">3D / 4D</span>
                     </div>
                     <div class="project-details">
@@ -264,11 +330,11 @@
                     </div>
                 </article>
 
-                <!-- Card 02: Uncanny Valley -->
+                <!-- Card 04: Uncanny Valley -->
                 <article class="project-card" data-project-id="uncanny-valley" data-category="2d">
                     <div class="project-image-wrapper">
                         <img src="assets/images/p1finalg.png" alt="Uncanny Valley Pokémon card visual deconstruction" class="project-image">
-                        <span class="project-index">02</span>
+                        <span class="project-index">04</span>
                         <span class="project-kind">2D</span>
                     </div>
                     <div class="project-details">
@@ -287,11 +353,11 @@
                     </div>
                 </article>
 
-                <!-- Card 03: Quasi-Object -->
+                <!-- Card 05: Quasi-Object -->
                 <article class="project-card" data-project-id="quasi-object" data-category="3d">
                     <div class="project-image-wrapper">
                         <img src="assets/images/p2finalg.png" alt="Quasi-Object 3D Blender sculptural collage render" class="project-image">
-                        <span class="project-index">03</span>
+                        <span class="project-index">05</span>
                         <span class="project-kind">3D</span>
                     </div>
                     <div class="project-details">
@@ -310,11 +376,11 @@
                     </div>
                 </article>
 
-                <!-- Card 04: Time-Based Media & Interactivity -->
+                <!-- Card 06: Time-Based Media & Interactivity -->
                 <article class="project-card" data-project-id="time-based" data-category="4d">
                     <div class="project-image-wrapper">
                         <img src="assets/images/p3finalg.png" alt="Time-based media and interactivity video frame" class="project-image">
-                        <span class="project-index">04</span>
+                        <span class="project-index">06</span>
                         <span class="project-kind">4D</span>
                     </div>
                     <div class="project-details">
@@ -418,7 +484,10 @@
                     <div class="toolkit-group">
                         <h3 class="toolkit-heading"><span class="mono-tag">02</span> 3D &amp; Real-Time Interactive</h3>
                         <div class="tool-pills">
+                            <span class="tool-pill">Unreal Engine 5.9</span>
                             <span class="tool-pill">Blender 5.2</span>
+                            <span class="tool-pill">Three.js</span>
+                            <span class="tool-pill">Character Rigging</span>
                             <span class="tool-pill">Cycles Rendering</span>
                             <span class="tool-pill">GLB / WebGL</span>
                             <span class="tool-pill">Godot 4</span>
@@ -450,7 +519,7 @@
                         Open for design collaborations, 3D &amp; motion commissions, internships, and creative opportunities. Drop a note and I’ll get back to you soon.
                     </p>
                     <div class="social-links">
-                        <a href="https://github.com" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <a href="https://github.com/Mac768" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
                             <span>GitHub</span>
                         </a>
