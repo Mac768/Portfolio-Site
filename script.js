@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             poster: 'the-stolen-shadow/poster_master.jpg',
             links: [
                 { label: 'Open Short Film Theater', href: 'the-stolen-shadow/', primary: true },
+                { label: 'Read 9-Page Script', href: 'the-stolen-shadow/#script', primary: false },
                 { label: 'Watch Silent 1080p Cut', href: 'the-stolen-shadow/?cut=silent', primary: false }
             ]
         },
@@ -127,7 +128,8 @@ document.addEventListener('DOMContentLoaded', () => {
             mediaSrc: 'assets/images/ue5-phantom-six-scenes.webp',
             links: [
                 { label: 'Launch 3D Circular Stage', href: 'phantom-the-stolen-midnight/', primary: true },
-                { label: 'Watch UE 5.9 Short Film', href: 'phantom-the-stolen-midnight/ue5/', primary: false }
+                { label: 'Watch UE 5.9 Short Film', href: 'phantom-the-stolen-midnight/ue5/', primary: false },
+                { label: 'View Pencil Storyboards', href: 'phantom-the-stolen-midnight/ue5/#storyboards', primary: false }
             ]
         },
         'phantom-villains': {
@@ -477,7 +479,85 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 9. Pause sibling inline videos when another starts playing ---
+    // --- 9. Handwritten Script & Pencil Storyboard Lightbox ---
+    const SKETCH_GROUPS = {
+        script: [
+            { src: 'the-stolen-shadow/script/page_01.jpg', title: 'The Stolen Shadow Script — Page 1 of 9', caption: 'Scene 1: The Missing Shadow — Phantom walks down the cobblestone street, loses his shadow, and hears an evil laugh.' },
+            { src: 'the-stolen-shadow/script/page_02.jpg', title: 'The Stolen Shadow Script — Page 2 of 9', caption: 'Rooftop confrontation with the Shadow Thief and the start of Scene 2: The Chase along glowing purple footprints.' },
+            { src: 'the-stolen-shadow/script/page_03.jpg', title: 'The Stolen Shadow Script — Page 3 of 9', caption: 'Inside the abandoned clock tower filled with hundreds of shadows trapped inside magical glass bottles.' },
+            { src: 'the-stolen-shadow/script/page_04.jpg', title: 'The Stolen Shadow Script — Page 4 of 9', caption: 'Scene 3: The Battle — The Shadow Thief launches dark magic as Phantom leaps aside.' },
+            { src: 'the-stolen-shadow/script/page_05.jpg', title: 'The Stolen Shadow Script — Page 5 of 9', caption: 'WHOOSH! Phantom transforms into his glowing ghost form and flies straight through the dark magic.' },
+            { src: 'the-stolen-shadow/script/page_06.jpg', title: 'The Stolen Shadow Script — Page 6 of 9', caption: 'CRASH! Phantom smashes the bottle on the floor and freed shadows soar back across town.' },
+            { src: 'the-stolen-shadow/script/page_07.jpg', title: 'The Stolen Shadow Script — Page 7 of 9', caption: 'Scene 4: Phantom’s shadow reconnects and the freed shadows form a magical cage trapping the Shadow Thief.' },
+            { src: 'the-stolen-shadow/script/page_08.jpg', title: 'The Stolen Shadow Script — Page 8 of 9', caption: 'Scene 5: A New Mystery — Peace returns at sunrise until Phantom notices his shadow stopped following him.' },
+            { src: 'the-stolen-shadow/script/page_09.jpg', title: 'The Stolen Shadow Script — Page 9 of 9', caption: 'His shadow waves hello ("Wait... WHAT?!") and the film closes on "THE END ... OR IS IT?"' }
+        ],
+        storyboards: [
+            { src: 'phantom-the-stolen-midnight/storyboards/storyboard_01.jpg', title: 'Pencil Storyboard — Phantom Panels 1–2', caption: 'Panel 1: The Bellkeeper rings the belfry bell above 12:00. Panel 2: Ghost-form Phantom strikes toward Thorn Jack.' },
+            { src: 'phantom-the-stolen-midnight/storyboards/storyboard_02.jpg', title: 'Pencil Storyboard — Phantom Panels 3–4', caption: 'Panel 3: Mirror Witch’s twin reflections. Panel 4: Confronting the Hollow King holding the Midnight Hourglass.' },
+            { src: 'phantom-the-stolen-midnight/storyboards/storyboard_03.jpg', title: 'Pencil Storyboard — Phantom Panels 5–6', caption: 'Panel 5: Grabbing the hourglass in ghost form. Panel 6: Sunrise flight over the restored clock tower.' },
+            { src: 'boxing-rivalry/storyboard_original.jpg', title: 'Boxing Rivalry — 8-Panel Storyboard', caption: 'Original 8-panel gym storyboard mapping out the sparring warm-up, rivalry face-off, and closing smile.' }
+        ]
+    };
+
+    const sbLb = document.getElementById('sketchbook-lightbox');
+    const sbLbTitle = document.getElementById('sb-lb-title');
+    const sbLbImg = document.getElementById('sb-lb-img');
+    const sbLbCaption = document.getElementById('sb-lb-caption');
+    const sbLbPrev = document.getElementById('sb-lb-prev');
+    const sbLbNext = document.getElementById('sb-lb-next');
+    const sbLbClose = document.getElementById('sb-lb-close');
+    let activeSketchGroup = 'script';
+    let activeSketchIdx = 0;
+
+    function renderSketchLightbox(group, idx) {
+        const list = SKETCH_GROUPS[group] || SKETCH_GROUPS.script;
+        activeSketchGroup = group;
+        activeSketchIdx = (idx + list.length) % list.length;
+        const item = list[activeSketchIdx];
+        sbLbTitle.textContent = item.title;
+        sbLbImg.src = item.src;
+        sbLbImg.alt = item.title;
+        sbLbCaption.textContent = item.caption;
+    }
+
+    function openSketchLightbox(group, idx) {
+        if (!sbLb) return;
+        renderSketchLightbox(group, idx);
+        sbLb.classList.add('active');
+        sbLb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeSketchLightbox() {
+        if (!sbLb) return;
+        sbLb.classList.remove('active');
+        sbLb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.sketch-card[data-lb-group]').forEach((card) => {
+        card.addEventListener('click', () => {
+            openSketchLightbox(card.dataset.lbGroup, Number(card.dataset.lbIndex || 0));
+        });
+    });
+
+    if (sbLbPrev) sbLbPrev.addEventListener('click', () => renderSketchLightbox(activeSketchGroup, activeSketchIdx - 1));
+    if (sbLbNext) sbLbNext.addEventListener('click', () => renderSketchLightbox(activeSketchGroup, activeSketchIdx + 1));
+    if (sbLbClose) sbLbClose.addEventListener('click', closeSketchLightbox);
+    if (sbLb) {
+        sbLb.addEventListener('click', (e) => {
+            if (e.target === sbLb) closeSketchLightbox();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (!sbLb || !sbLb.classList.contains('active')) return;
+        if (e.key === 'Escape') closeSketchLightbox();
+        else if (e.key === 'ArrowLeft') renderSketchLightbox(activeSketchGroup, activeSketchIdx - 1);
+        else if (e.key === 'ArrowRight') renderSketchLightbox(activeSketchGroup, activeSketchIdx + 1);
+    });
+
+    // --- 10. Pause sibling inline videos when another starts playing ---
     const inlineVideos = Array.from(document.querySelectorAll('#lab video'));
     inlineVideos.forEach((v) => {
         v.addEventListener('play', () => {

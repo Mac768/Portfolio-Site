@@ -526,6 +526,170 @@
       color: var(--gold);
     }
 
+    .storyboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .storyboard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .storyboard-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .storyboard-thumb {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: #080b18;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .storyboard-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.28s ease;
+    }
+
+    .storyboard-card:hover .storyboard-thumb img {
+      transform: scale(1.03);
+    }
+
+    .storyboard-meta {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .storyboard-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--spectral);
+    }
+
+    .storyboard-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .storyboard-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(3, 5, 12, 0.9);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox-overlay.active {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      background: #0b1024;
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(7, 10, 24, 0.95);
+    }
+
+    .lightbox-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .lightbox-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 28, 56, 0.9);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .lightbox-body {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #040610;
+    }
+
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox-foot {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: rgba(7, 10, 24, 0.95);
+    }
+
     @media (max-width: 820px) {
       .details-grid {
         grid-template-columns: 1fr;
@@ -700,6 +864,47 @@
         </div>
       </section>
 
+      <section class="section-block" id="storyboards" aria-labelledby="storyboards-heading">
+        <div class="section-heading-row">
+          <h2 id="storyboards-heading" class="section-heading">Original Pencil Storyboards (Panels 1–6)</h2>
+          <p class="section-hint">Click any spiral-sketchbook spread to inspect Malachi&rsquo;s pencil drawings up close.</p>
+        </div>
+        <div class="storyboard-grid">
+          <button class="storyboard-card" type="button" data-sb-index="0">
+            <div class="storyboard-thumb">
+              <img src="../storyboards/storyboard_01.jpg" alt="Original pencil storyboard sheet 1 showing Panels 1 and 2: The Bellkeeper and Thorn Jack" loading="lazy" />
+            </div>
+            <div class="storyboard-meta">
+              <span class="storyboard-tag">Sheet 1 &bull; Panels 1–2</span>
+              <span class="storyboard-name">The Bellkeeper &amp; Thorn Jack</span>
+              <span class="storyboard-desc">Phantom confronts the Bellkeeper at the 12:00 clock face, then launches a ghost-form punch at Thorn Jack.</span>
+            </div>
+          </button>
+
+          <button class="storyboard-card" type="button" data-sb-index="1">
+            <div class="storyboard-thumb">
+              <img src="../storyboards/storyboard_02.jpg" alt="Original pencil storyboard sheet 2 showing Panels 3 and 4: Mirror Witch and Hollow King" loading="lazy" />
+            </div>
+            <div class="storyboard-meta">
+              <span class="storyboard-tag">Sheet 2 &bull; Panels 3–4</span>
+              <span class="storyboard-name">Mirror Witch &amp; The Hollow King</span>
+              <span class="storyboard-desc">Twin oval magic mirrors reflect Phantom before he faces the crowned Hollow King holding the Midnight Hourglass.</span>
+            </div>
+          </button>
+
+          <button class="storyboard-card" type="button" data-sb-index="2">
+            <div class="storyboard-thumb">
+              <img src="../storyboards/storyboard_03.jpg" alt="Original pencil storyboard sheet 3 showing Panels 5 and 6: Hourglass Shatter and Dawn Flight" loading="lazy" />
+            </div>
+            <div class="storyboard-meta">
+              <span class="storyboard-tag">Sheet 3 &bull; Panels 5–6</span>
+              <span class="storyboard-name">Breaking the Hourglass &amp; Sunrise</span>
+              <span class="storyboard-desc">Phantom grabs the hourglass in ghost form, then soars over the thawed clock tower at sunrise.</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
       <section class="details-grid" aria-label="About This Film and Downloads">
         <article class="info-card">
           <h2>About the Unreal Engine 5.9 Edition</h2>
@@ -741,11 +946,29 @@
     <footer class="page-footer">
       <span>Phantom: The Stolen Midnight &bull; Unreal Engine 5.9 Edition</span>
       <div class="footer-links">
+        <a href="../../">&larr; Back to Portfolio</a>
         <a href="../">Open V2 Interactive 3D Stage</a>
         <a href="../v1/">Open V1 Classic Cut</a>
         <a href="https://webdesigner.la/phantom-the-stolen-midnight/ue5" target="_blank" rel="noopener noreferrer">Live Online Edition</a>
       </div>
     </footer>
+  </div>
+
+  <div class="lightbox-overlay" id="sb-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sb-lb-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <span class="lightbox-title" id="sb-lb-title">Storyboard Sheet 1 of 3</span>
+        <div class="lightbox-controls">
+          <button class="lb-btn" id="sb-prev" type="button">&larr; Prev</button>
+          <button class="lb-btn" id="sb-next" type="button">Next &rarr;</button>
+          <button class="lb-btn" id="sb-close" type="button">&times; Close</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="sb-img" src="" alt="Pencil storyboard spread" />
+      </div>
+      <div class="lightbox-foot" id="sb-caption"></div>
+    </div>
   </div>
 
   <script>
@@ -865,6 +1088,51 @@
       });
 
       setActiveChapterByTime(0);
+
+      const STORYBOARDS = [
+        { src: '../storyboards/storyboard_01.jpg', title: 'Sheet 1 of 3 \u2022 Panels 1–2: Bellkeeper & Thorn Jack', caption: 'Left: Phantom confronts the Bellkeeper below the 12:00 clock face. Right: Ghost-form strike past Thorn Jack\u2019s briar vines.' },
+        { src: '../storyboards/storyboard_02.jpg', title: 'Sheet 2 of 3 \u2022 Panels 3–4: Mirror Witch & Hollow King', caption: 'Left: Mirror Witch and twin magic mirrors. Right: The Hollow King raises the Midnight Hourglass.' },
+        { src: '../storyboards/storyboard_03.jpg', title: 'Sheet 3 of 3 \u2022 Panels 5–6: Hourglass Shatter & Dawn Flight', caption: 'Left: Ghost-form breach grabbing the hourglass. Right: Sunrise flight past the restored clock tower.' }
+      ];
+      const sbLb = document.getElementById('sb-lightbox');
+      const sbTitle = document.getElementById('sb-lb-title');
+      const sbImg = document.getElementById('sb-img');
+      const sbCaption = document.getElementById('sb-caption');
+      let sbIdx = 0;
+
+      function renderSb(idx) {
+        sbIdx = (idx + STORYBOARDS.length) % STORYBOARDS.length;
+        const item = STORYBOARDS[sbIdx];
+        sbTitle.textContent = item.title;
+        sbImg.src = item.src;
+        sbCaption.textContent = item.caption;
+      }
+
+      document.querySelectorAll('.storyboard-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          renderSb(Number(card.dataset.sbIndex));
+          sbLb.classList.add('active');
+          sbLb.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeSb() {
+        sbLb.classList.remove('active');
+        sbLb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('sb-prev').addEventListener('click', () => renderSb(sbIdx - 1));
+      document.getElementById('sb-next').addEventListener('click', () => renderSb(sbIdx + 1));
+      document.getElementById('sb-close').addEventListener('click', closeSb);
+      sbLb.addEventListener('click', (e) => { if (e.target === sbLb) closeSb(); });
+      document.addEventListener('keydown', (e) => {
+        if (!sbLb.classList.contains('active')) return;
+        if (e.key === 'Escape') closeSb();
+        else if (e.key === 'ArrowLeft') renderSb(sbIdx - 1);
+        else if (e.key === 'ArrowRight') renderSb(sbIdx + 1);
+      });
     })();
   </script>
 </body>

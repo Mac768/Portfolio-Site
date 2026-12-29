@@ -1467,6 +1467,215 @@ footer {
     gap: 0.75rem;
 }
 
+/* --- Handwritten Script & Pencil Storyboards Showcase --- */
+.sketchbook-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+.sketchbook-group {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.sketchbook-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.sketchbook-group-head h3 {
+    font-size: 1.35rem;
+    margin-top: 0.25rem;
+}
+
+.sketchbook-group-desc {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-top: 0.35rem;
+    max-width: 680px;
+}
+
+.script-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.storyboard-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.sketch-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-align: left;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sketch-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.sketch-thumb {
+    width: 100%;
+    overflow: hidden;
+    background: #07090f;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.sketch-thumb--portrait {
+    aspect-ratio: 3 / 4;
+}
+
+.sketch-thumb--landscape {
+    aspect-ratio: 4 / 3;
+}
+
+.sketch-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sketch-card:hover .sketch-thumb img {
+    transform: scale(1.03);
+}
+
+.sketch-meta {
+    padding: 0.8rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.sketch-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.sketch-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(4, 6, 12, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.lightbox-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox-dialog {
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+}
+
+.lightbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.lightbox-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.lightbox-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lb-btn {
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.lb-btn:hover {
+    border-color: var(--accent-teal);
+    background: rgba(45, 212, 191, 0.12);
+}
+
+.lightbox-body {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #04060c;
+}
+
+.lightbox-body img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+}
+
+.lightbox-foot {
+    padding: 0.8rem 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+}
+
 /* --- Responsive --- */
 @media (max-width: 1024px) {
     .hero-grid,
@@ -1479,7 +1688,8 @@ footer {
     }
 
     .projects-grid,
-    .lab-vertical-grid {
+    .lab-vertical-grid,
+    .script-strip-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -1539,9 +1749,15 @@ footer {
 
     .projects-grid,
     .lab-vertical-grid,
+    .script-strip-grid,
+    .storyboard-strip-grid,
     .form-row,
     .flagship-mini-row {
         grid-template-columns: 1fr;
+    }
+
+    .sketchbook-group {
+        padding: 1.15rem;
     }
 
     .project-card--wide {
