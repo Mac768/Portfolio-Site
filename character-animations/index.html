@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character &amp; Facial Animation Reels | Malachi Ceballos</title>
+  <meta name="description" content="Three vertical 9:16 character combat and facial performance animation studies by Malachi Ceballos: Karate Tournament Knockout, Diner Dialogue Reaction, and Suspenseful Hallway Expression." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Character &amp; Facial Animation Reels — Malachi Ceballos" />
+  <meta property="og:description" content="Martial arts tournament knockout animation and live-action facial expression &amp; dialogue studies." />
+  <meta property="og:image" content="../assets/images/karate-knockout-poster.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #07090f;
+      --bg-card: rgba(15, 21, 34, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(45, 212, 191, 0.45);
+      --teal: #2dd4bf;
+      --indigo: #818cf8;
+      --coral: #fb7185;
+      --text-primary: #f3f6fc;
+      --text-secondary: #9aa7bd;
+      --text-muted: #64748b;
+      --font-heading: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(45, 212, 191, 0.09), transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(129, 140, 248, 0.1), transparent 45%),
+        linear-gradient(180deg, #07090f 0%, #0b101d 60%, #07090f 100%);
+      line-height: 1.55;
+    }
+
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 28px;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .filter-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(12, 16, 26, 0.92);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(125deg, var(--teal), var(--indigo));
+      color: #05080f;
+      font-weight: 700;
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .reels-grid.single-focus {
+      grid-template-columns: minmax(0, 440px);
+      justify-content: center;
+    }
+
+    .reel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .reel-card.highlighted {
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55), 0 0 36px rgba(45, 212, 191, 0.16);
+    }
+
+    .reel-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #02040a;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .reel-video-wrap video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #02040a;
+    }
+
+    .reel-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reel-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .reel-duration {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+    }
+
+    .reel-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .reel-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .reel-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .reel-spec {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .download-btn:hover {
+      border-color: var(--teal);
+      background: rgba(45, 212, 191, 0.12);
+    }
+
+    .page-footer {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--teal);
+    }
+
+    @media (max-width: 980px) {
+      .reels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .reels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar">
+      <div>
+        <h1 class="brand-title">Character &amp; Facial Animation Reels</h1>
+        <p class="brand-subtitle">Vertical 9:16 Action &amp; Expression Studies &bull; 720&times;1280 @ 24 fps &bull; Full Audio</p>
+      </div>
+
+      <nav class="filter-nav" aria-label="Reel Filter">
+        <a class="nav-pill" href="../">&larr; Portfolio</a>
+        <button class="nav-pill active" type="button" data-clip="all">All 3 Reels</button>
+        <button class="nav-pill" type="button" data-clip="karate">Karate Knockout</button>
+        <button class="nav-pill" type="button" data-clip="diner">Diner Facial</button>
+        <button class="nav-pill" type="button" data-clip="suspense">Suspense Facial</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="reels-grid" id="reels-grid" aria-label="Vertical Animation Reels">
+        <article class="reel-card" id="clip-karate" data-clip="karate">
+          <div class="reel-video-wrap">
+            <video controls playsinline preload="metadata" poster="./karate_poster.jpg">
+              <source src="./karate_tournament_knockout.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="reel-body">
+            <div class="reel-meta">
+              <span>3D Action &bull; Combat</span>
+              <span class="reel-duration">0:15</span>
+            </div>
+            <h2 class="reel-title">Karate Tournament Knockout</h2>
+            <p class="reel-desc">
+              A stylized black-belt hero dodges attacks on the tournament mat, lands a high roundhouse kick knockout, and celebrates under falling confetti (&ldquo;Never underestimate a man.&rdquo;).
+            </p>
+            <div class="reel-actions">
+              <span class="reel-spec">720&times;1280 &bull; 9.7 MB</span>
+              <a class="download-btn" href="./karate_tournament_knockout.mp4" download>Download MP4 &darr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="reel-card" id="clip-diner" data-clip="diner">
+          <div class="reel-video-wrap">
+            <video controls playsinline preload="metadata" poster="./diner_poster.jpg">
+              <source src="./diner_facial_performance.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="reel-body">
+            <div class="reel-meta">
+              <span>Facial Performance &bull; Dialogue</span>
+              <span class="reel-duration">0:12</span>
+            </div>
+            <h2 class="reel-title">Diner Reaction — Facial Study</h2>
+            <p class="reel-desc">
+              A two-character candlelit booth conversation testing micro-expressions, surprise, natural laughter, and lip-synced dialogue (&ldquo;Wait, are you serious? Show me the picture right now.&rdquo;).
+            </p>
+            <div class="reel-actions">
+              <span class="reel-spec">720&times;1280 &bull; 4.7 MB</span>
+              <a class="download-btn" href="./diner_facial_performance.mp4" download>Download MP4 &darr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="reel-card" id="clip-suspense" data-clip="suspense">
+          <div class="reel-video-wrap">
+            <video controls playsinline preload="metadata" poster="./suspense_poster.jpg">
+              <source src="./suspense_facial_expression.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="reel-body">
+            <div class="reel-meta">
+              <span>Facial Expression &bull; Suspense</span>
+              <span class="reel-duration">0:08</span>
+            </div>
+            <h2 class="reel-title">Suspenseful Hallway — Facial Study</h2>
+            <p class="reel-desc">
+              A moody horror-thriller facial animation test capturing startled glances, eye widening, and tense whispered delivery toward a dark doorway (&ldquo;Wait. Did you hear that noise?&rdquo;).
+            </p>
+            <div class="reel-actions">
+              <span class="reel-spec">720&times;1280 &bull; 3.5 MB</span>
+              <a class="download-btn" href="./suspense_facial_expression.mp4" download>Download MP4 &darr;</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Character &amp; Facial Animation Reels &bull; Malachi Ceballos</span>
+      <div class="footer-links">
+        <a href="../">&larr; Back to Portfolio</a>
+        <a href="../the-stolen-shadow/">The Stolen Shadow Short Film</a>
+        <a href="../boxing-rivalry/">Boxing Rivalry Short</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('reels-grid');
+      const cards = Array.from(document.querySelectorAll('.reel-card'));
+      const buttons = Array.from(document.querySelectorAll('.filter-nav button[data-clip]'));
+      const videos = Array.from(document.querySelectorAll('.reel-card video'));
+
+      // Pause other videos whenever one starts playing
+      videos.forEach((v) => {
+        v.addEventListener('play', () => {
+          videos.forEach((other) => {
+            if (other !== v && !other.paused) other.pause();
+          });
+        });
+      });
+
+      function selectClip(clip) {
+        buttons.forEach((b) => b.classList.toggle('active', b.dataset.clip === clip));
+        if (clip === 'all') {
+          grid.classList.remove('single-focus');
+          cards.forEach((c) => {
+            c.style.display = 'flex';
+            c.classList.remove('highlighted');
+          });
+        } else {
+          grid.classList.add('single-focus');
+          cards.forEach((c) => {
+            const match = c.dataset.clip === clip;
+            c.style.display = match ? 'flex' : 'none';
+            c.classList.toggle('highlighted', match);
+          });
+        }
+      }
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => {
+          videos.forEach((v) => v.pause());
+          selectClip(b.dataset.clip);
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initial = params.get('clip');
+      if (initial && ['karate', 'diner', 'suspense'].includes(initial)) {
+        selectClip(initial);
+      }
+    })();
+  </script>
+</body>
+</html>

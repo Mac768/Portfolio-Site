@@ -1,6 +1,60 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Project Catalog (Single source of truth for rich Case Study Modal) ---
     const PROJECTS = {
+        'karate-knockout': {
+            title: 'Karate Tournament Knockout — 3D Combat Animation',
+            tags: ['3D Character Action', 'Martial Arts', 'Dialogue', '0:15 @ 24fps'],
+            description:
+                'A 15-second stylized 3D martial arts arena showdown. The black-belt hero steps onto the mat, evades incoming strikes, delivers a high roundhouse kick knockout, and celebrates under falling confetti.',
+            highlights: [
+                '720×1280 vertical 9:16 cinema animation @ 24fps with synchronized voice acting & crowd ambience',
+                'Smooth combat choreography from guard stance and dodge to knockout kick and victory reaction',
+                'Playable directly inside the Case Study Modal, Interactive Studio Console, and Reels Theater'
+            ],
+            mediaType: 'video-mp4',
+            mediaSrc: 'character-animations/karate_tournament_knockout.mp4',
+            poster: 'character-animations/karate_poster.jpg',
+            links: [
+                { label: 'Open in Reels Theater', href: 'character-animations/?clip=karate', primary: true },
+                { label: 'View All 3 Vertical Reels', href: 'character-animations/', primary: false }
+            ]
+        },
+        'diner-facial': {
+            title: 'Diner Reaction — Facial Performance & Dialogue Study',
+            tags: ['Facial Animation', 'Lip-Sync', '2-Character Dialogue', '0:12 @ 24fps'],
+            description:
+                'A 12-second two-character candlelit booth conversation focused on believable facial expressions—transitioning from wide-eyed disbelief and natural laughter to an expressive response shot.',
+            highlights: [
+                '720×1280 vertical 9:16 character performance clip @ 24fps with full spoken dialogue',
+                'Subtle eye darts, eyebrow raises, mouth shapes, and smooth pan across booth partners',
+                'Paired with the full Character & Facial Animation Reels showcase'
+            ],
+            mediaType: 'video-mp4',
+            mediaSrc: 'character-animations/diner_facial_performance.mp4',
+            poster: 'character-animations/diner_poster.jpg',
+            links: [
+                { label: 'Open in Reels Theater', href: 'character-animations/?clip=diner', primary: true },
+                { label: 'View All 3 Vertical Reels', href: 'character-animations/', primary: false }
+            ]
+        },
+        'suspense-facial': {
+            title: 'Suspenseful Hallway — Facial Expression Study',
+            tags: ['Facial Expression', 'Suspense Acting', 'Mood Lighting', '0:08 @ 24fps'],
+            description:
+                'An 8-second moody horror-thriller facial animation study capturing startled head turns, wide-eyed alarm, and whispered dialogue toward a shadowy doorway.',
+            highlights: [
+                '720×1280 vertical 9:16 facial acting study @ 24fps with whispered audio',
+                'Focuses on micro-timing in brow tension, startled blinks, and over-the-shoulder awareness',
+                'Available both in the homepage Studio Console and the Character Reels page'
+            ],
+            mediaType: 'video-mp4',
+            mediaSrc: 'character-animations/suspense_facial_expression.mp4',
+            poster: 'character-animations/suspense_poster.jpg',
+            links: [
+                { label: 'Open in Reels Theater', href: 'character-animations/?clip=suspense', primary: true },
+                { label: 'View All 3 Vertical Reels', href: 'character-animations/', primary: false }
+            ]
+        },
         'stolen-shadow': {
             title: 'The Stolen Shadow — Animated Short Film',
             tags: ['Short Film', 'Google Flow', 'Voice & Score', '2:03 @ 24fps'],
@@ -423,7 +477,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 9. Contact Form Feedback ---
+    // --- 9. Pause sibling inline videos when another starts playing ---
+    const inlineVideos = Array.from(document.querySelectorAll('#lab video'));
+    inlineVideos.forEach((v) => {
+        v.addEventListener('play', () => {
+            inlineVideos.forEach((other) => {
+                if (other !== v && !other.paused) other.pause();
+            });
+        });
+    });
+
+    // --- 10. Contact Form Feedback ---
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
