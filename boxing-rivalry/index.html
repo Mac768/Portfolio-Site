@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boxing Rivalry — 3D Animated Short | Malachi Ceballos</title>
+  <meta name="description" content="Watch Boxing Rivalry, a 30-second 3-act 3D animated short with character dialogue, gym crowd energy, and storyboard-to-3D keyframes by Malachi Ceballos." />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:title" content="Boxing Rivalry — 3D Animated Short" />
+  <meta property="og:description" content="30-second 3-act animated boxing rivalry short created from original storyboard panels by Malachi Ceballos." />
+  <meta property="og:image" content="./keyframe_02.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-midnight: #070810;
+      --bg-card: rgba(16, 19, 34, 0.92);
+      --bg-card-hover: rgba(25, 30, 52, 0.96);
+      --border-gold: rgba(245, 158, 11, 0.3);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --gold: #fbbf24;
+      --coral: #fb7185;
+      --teal: #2dd4bf;
+      --text-primary: #f8fafc;
+      --text-secondary: #d5e0f2;
+      --text-muted: #9eb2d1;
+      --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background-color: var(--bg-midnight);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(251, 113, 133, 0.1), transparent 44%),
+        radial-gradient(circle at 82% 8%, rgba(251, 191, 36, 0.11), transparent 46%),
+        linear-gradient(180deg, #070810 0%, #0d101f 55%, #070810 100%);
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.18);
+      margin-bottom: 24px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(20, 18, 30, 0.92);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.2);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .version-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(12, 14, 26, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+
+    .version-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .version-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .version-link.active {
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      color: #090b14;
+    }
+
+    .cinema-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #02040a;
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #02040a;
+    }
+
+    .player-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(8, 11, 22, 0.94);
+    }
+
+    .toolbar-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .now-playing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.84rem;
+      color: #fef3c7;
+    }
+
+    .now-playing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-block { margin-top: 28px; }
+
+    .section-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .section-hint {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .chapter-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+      width: 100%;
+      min-height: 96px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chapter-btn:hover {
+      transform: translateY(-1px);
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
+    }
+
+    .chapter-btn.active {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(16, 19, 34, 0.96));
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .chapter-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chapter-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .chapter-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .chapter-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .info-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .spec-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      color: var(--text-secondary);
+    }
+
+    .download-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .download-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(16, 22, 46, 0.86);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .download-link:hover {
+      border-color: var(--gold);
+      background: rgba(26, 35, 70, 0.95);
+    }
+
+    .download-meta {
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .page-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 820px) {
+      .details-grid { grid-template-columns: 1fr; }
+      .player-toolbar { padding: 14px; }
+    }
+
+    @media (max-width: 520px) {
+      .page-shell { padding: 14px 12px 42px; }
+      .version-nav { width: 100%; justify-content: space-between; }
+      .version-link { flex: 1; padding: 0 8px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-crest" aria-hidden="true">BR</div>
+        <div>
+          <h1 class="brand-title">Boxing Rivalry</h1>
+          <p class="brand-subtitle">3-Act 3D Animated Short &bull; 30 Seconds &bull; Full Dialogue &amp; Sound</p>
+        </div>
+      </div>
+
+      <nav class="version-nav" aria-label="Page Navigation">
+        <a class="version-link" href="../">&larr; Portfolio</a>
+        <a class="version-link active" href="./" aria-current="page">Boxing Rivalry (30s)</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="cinema-stage" aria-label="Boxing Rivalry Video Player">
+        <div class="video-frame">
+          <video
+            id="boxing-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="./keyframe_02.jpg"
+          >
+            <source src="./boxing_rivalry_30s_360p_draft.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video. Use the direct MP4 download link below.
+          </video>
+        </div>
+
+        <div class="player-toolbar">
+          <span class="toolbar-meta">3 Continuous 10-Second Acts &bull; Gemini Omni 1.2 Flash + Kling 3D Keyframes</span>
+          <div class="now-playing-pill" role="status" aria-live="polite">
+            <span class="now-playing-dot" aria-hidden="true"></span>
+            <span id="now-playing-label">Act 1 &bull; Corner Taunt &amp; Bell</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="acts-heading">
+        <div class="section-heading-row">
+          <h2 id="acts-heading" class="section-heading">Jump to Any Act</h2>
+          <p class="section-hint">Click an act below to jump directly to that beat in the match.</p>
+        </div>
+
+        <div class="chapter-grid" role="list">
+          <button class="chapter-btn active" type="button" data-index="0" data-start="0">
+            <span class="chapter-top">
+              <span class="chapter-name">Act 1 &bull; Corner Taunt &amp; Bell</span>
+              <span class="chapter-time">0:00</span>
+            </span>
+            <span class="chapter-desc">&ldquo;You&rsquo;re in my ring, rookie. Walk away.&rdquo; / &ldquo;Not tonight.&rdquo; &mdash; glove slam and opening bell.</span>
+          </button>
+
+          <button class="chapter-btn" type="button" data-index="1" data-start="10">
+            <span class="chapter-top">
+              <span class="chapter-name">Act 2 &bull; Ropes &amp; Counter Cross</span>
+              <span class="chapter-time">0:10</span>
+            </span>
+            <span class="chapter-desc">180&deg; orbit onto the ropes (&ldquo;Ha! That all you&rsquo;ve got?!&rdquo;), ducking a wild hook into a sharp counter cross.</span>
+          </button>
+
+          <button class="chapter-btn" type="button" data-index="2" data-start="20">
+            <span class="chapter-top">
+              <span class="chapter-name">Act 3 &bull; Knockdown &amp; Victory</span>
+              <span class="chapter-time">0:20</span>
+            </span>
+            <span class="chapter-desc">Finishing cross, knockdown onto the canvas, double bell, cheering gym crowd, and &ldquo;This is my ring.&rdquo;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="process-heading">
+        <div class="section-heading-row">
+          <h2 id="process-heading" class="section-heading">Storyboard to 3D Keyframes</h2>
+          <p class="section-hint">From Malachi&rsquo;s 8-panel gym storyboard to stylized 3D character reference keyframes.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="./storyboard_original.jpg" alt="Original 8-panel boxing montage storyboard by Malachi Ceballos" loading="lazy" />
+            <figcaption class="gallery-caption">Original 8-Panel Storyboard</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./keyframe_01.jpg" alt="3D hero boxer entrance keyframe inside warm gym ring" loading="lazy" />
+            <figcaption class="gallery-caption">Keyframe 1 &bull; Hero Entrance</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./keyframe_02.jpg" alt="3D two-shot of hero boxer and rival in blue headgear" loading="lazy" />
+            <figcaption class="gallery-caption">Keyframe 2 &bull; Rivalry Face-Off</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./keyframe_03.jpg" alt="Closing hero boxer portrait under golden gym lights" loading="lazy" />
+            <figcaption class="gallery-caption">Keyframe 3 &bull; Victory Close-Up</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="details-grid" aria-label="About This Film and Downloads">
+        <article class="info-card">
+          <h2>About Boxing Rivalry</h2>
+          <p>
+            Built from Malachi Ceballos&rsquo;s 8-panel boxing storyboard, <strong>Boxing Rivalry</strong> combines stylized 3D character keyframes from Kling Image 4.0 with continuous 3-act multi-turn video extension in <strong>Gemini Omni 1.2 Flash</strong>.
+          </p>
+          <p>
+            Each 10-second act extends seamlessly from the previous camera and ring state while carrying synchronized voice dialogue, leather glove impacts, bell foley, and crowd energy through to the final victory close-up.
+          </p>
+          <div class="spec-pills">
+            <span class="spec-pill">30 Seconds (3 &times; 10s Acts)</span>
+            <span class="spec-pill">24 fps H.264 + AAC</span>
+            <span class="spec-pill">Gemini Omni 1.2 Flash</span>
+            <span class="spec-pill">Kling 4.0 3D Keyframes</span>
+          </div>
+        </article>
+
+        <aside class="info-card" aria-labelledby="downloads-heading">
+          <h2 id="downloads-heading">Direct Downloads</h2>
+          <div class="download-list">
+            <a class="download-link" href="./boxing_rivalry_30s_360p_draft.mp4" download>
+              <span>Boxing Rivalry Short (30s &bull; Voiced)</span>
+              <span class="download-meta">MP4 (5.9 MB) &darr;</span>
+            </a>
+            <a class="download-link" href="./storyboard_original.jpg" download>
+              <span>Original 8-Panel Storyboard</span>
+              <span class="download-meta">JPG &darr;</span>
+            </a>
+            <a class="download-link" href="./keyframe_02.jpg" download>
+              <span>Rivalry Face-Off Keyframe</span>
+              <span class="download-meta">JPG &darr;</span>
+            </a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Boxing Rivalry &bull; Malachi Ceballos</span>
+      <div class="footer-links">
+        <a href="../">&larr; Back to Portfolio</a>
+        <a href="../the-stolen-shadow/">The Stolen Shadow Short Film</a>
+        <a href="../phantom-the-stolen-midnight/">Stolen Midnight 3D Stage</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const ACTS = [
+        { start: 0, label: 'Act 1 \u2022 Corner Taunt & Bell' },
+        { start: 10, label: 'Act 2 \u2022 Ropes & Counter Cross' },
+        { start: 20, label: 'Act 3 \u2022 Knockdown & Victory' }
+      ];
+
+      const video = document.getElementById('boxing-video');
+      const nowPlayingLabel = document.getElementById('now-playing-label');
+      const buttons = Array.from(document.querySelectorAll('.chapter-btn'));
+
+      function setActiveActByTime(sec) {
+        let idx = 0;
+        for (let i = 0; i < ACTS.length; i += 1) {
+          if (sec + 0.08 >= ACTS[i].start) idx = i;
+        }
+        nowPlayingLabel.textContent = ACTS[idx].label;
+        buttons.forEach((btn, bIdx) => {
+          const match = bIdx === idx;
+          btn.classList.toggle('active', match);
+          btn.setAttribute('aria-current', match ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetSec = Number(btn.dataset.start || '0');
+          const seekAndPlay = () => {
+            video.currentTime = targetSec;
+            setActiveActByTime(targetSec);
+            video.play().catch(() => {});
+          };
+          if (video.readyState >= 1) {
+            seekAndPlay();
+          } else {
+            const onMeta = () => {
+              video.removeEventListener('loadedmetadata', onMeta);
+              seekAndPlay();
+            };
+            video.addEventListener('loadedmetadata', onMeta);
+            video.load();
+          }
+        });
+      });
+
+      video.addEventListener('timeupdate', () => {
+        setActiveActByTime(video.currentTime || 0);
+      });
+
+      setActiveActByTime(0);
+    })();
+  </script>
+</body>
+</html>

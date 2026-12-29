@@ -1,6 +1,63 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Project Catalog (Single source of truth for rich Case Study Modal) ---
     const PROJECTS = {
+        'stolen-shadow': {
+            title: 'The Stolen Shadow — Animated Short Film',
+            tags: ['Short Film', 'Google Flow', 'Voice & Score', '2:03 @ 24fps'],
+            description:
+                'Adapted from Malachi Ceballos’s 9-page original script, The Stolen Shadow follows Phantom across a moonlit cobblestone town after his shadow vanishes—leading to a clock tower filled with bottled shadows and a showdown with the Shadow Thief.',
+            highlights: [
+                'Full 2m 03s (1280×720 @ 24fps) voiced 3D animated short film with custom dialogue, SFX, and orchestral score',
+                '8 interactive scene chapters from The Missing Shadow to the Sunrise Waving Shadow twist',
+                'Paired in the theater page with the 1080p silent anime motion-comic edition',
+                'Built from handwritten notebook script pages Scene_01 through Scene_09'
+            ],
+            mediaType: 'video-mp4',
+            mediaSrc: 'the-stolen-shadow/the_stolen_shadow_master.mp4',
+            poster: 'the-stolen-shadow/poster_master.jpg',
+            links: [
+                { label: 'Open Short Film Theater', href: 'the-stolen-shadow/', primary: true },
+                { label: 'Watch Silent 1080p Cut', href: 'the-stolen-shadow/?cut=silent', primary: false }
+            ]
+        },
+        'stolen-shadow-silent': {
+            title: 'The Stolen Shadow — Silent Motion-Comic (1080p)',
+            tags: ['2D Anime', 'Motion-Comic', '1920×1080 @ 30fps', 'Silent'],
+            description:
+                'A 70-second silent anime motion-comic edition of The Stolen Shadow rendered at 1920×1080 @ 30fps. Features layered foreground/background parallax, cape and hair motion, white-flash impacts, and integrated comic-book SFX lettering.',
+            highlights: [
+                '1920×1080 Full HD @ 30fps (70.00s, silent visual cut)',
+                '9 storyboard-driven anime shots with kinetic camera pushes, shakes, and WHOOSH! / CRASH! action panels',
+                'Faststart-optimized H.264 playback with instant shot-by-shot jumping in the cinema player',
+                'Compare side-by-side with the voiced 2:03 3D short film in the same theater'
+            ],
+            mediaType: 'video-mp4',
+            mediaSrc: 'the-stolen-shadow/the_stolen_shadow_silent.mp4',
+            poster: 'the-stolen-shadow/poster_silent.jpg',
+            links: [
+                { label: 'Watch Silent 1080p Cut', href: 'the-stolen-shadow/?cut=silent', primary: true },
+                { label: 'Watch Voiced Short Film', href: 'the-stolen-shadow/', primary: false }
+            ]
+        },
+        'boxing-rivalry': {
+            title: 'Boxing Rivalry — 3-Act 3D Animated Short',
+            tags: ['Gemini Omni 1.2 Flash', 'Kling 3D', '30s @ 24fps', 'Storyboard'],
+            description:
+                'A 30-second, 3-act voiced 3D animated short born from Malachi’s 8-panel boxing gym storyboard. Features character trash talk, a 180° rope-side camera orbit, counter-cross punch impact, knockdown, and cheering gym crowd.',
+            highlights: [
+                '3 continuous 10-second acts chained via Gemini Omni 1.2 Flash with synchronized dialogue and foley',
+                'Guided by 3 stylized 3D Kling Image 4.0 reference keyframes from the original 8-panel storyboard',
+                'Includes Act 1–3 interactive chapter navigation and storyboard-to-keyframe breakdown gallery',
+                'H.264 + 44.1 kHz stereo AAC sound mix with bell, crowd, and glove impact cues'
+            ],
+            mediaType: 'video-mp4',
+            mediaSrc: 'boxing-rivalry/boxing_rivalry_30s_360p_draft.mp4',
+            poster: 'boxing-rivalry/keyframe_02.jpg',
+            links: [
+                { label: 'Open Boxing Rivalry Theater', href: 'boxing-rivalry/', primary: true },
+                { label: 'View Original Storyboard', href: 'boxing-rivalry/storyboard_original.jpg', primary: false }
+            ]
+        },
         'stolen-midnight': {
             title: 'Phantom: The Stolen Midnight — Interactive 3D Stage & UE 5.9 Film',
             tags: ['Three.js', 'Unreal Engine 5.9', 'Animated GLB', 'Voice & Score'],
@@ -310,6 +367,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     environment-image="neutral"
                     ar>
                 </model-viewer>`;
+        } else if (data.mediaType === 'video-mp4') {
+            modalMedia.innerHTML = `
+                <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="${data.poster || ''}">
+                    <source src="${data.mediaSrc}" type="video/mp4">
+                </video>`;
         } else if (data.mediaType === 'video') {
             modalMedia.innerHTML = `
                 <iframe
@@ -330,6 +396,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeModal() {
         if (!modal) return;
+        const vid = modalMedia.querySelector('video');
+        if (vid) vid.pause();
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
         modalMedia.innerHTML = '';
