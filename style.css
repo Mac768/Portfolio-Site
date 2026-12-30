@@ -1505,6 +1505,12 @@ footer {
     max-width: 680px;
 }
 
+.moodboard-strip-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
 .script-strip-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1548,6 +1554,10 @@ footer {
 
 .sketch-thumb--landscape {
     aspect-ratio: 4 / 3;
+}
+
+.sketch-thumb--wide {
+    aspect-ratio: 16 / 9;
 }
 
 .sketch-thumb img {
@@ -1611,6 +1621,14 @@ footer {
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-lg);
+}
+
+.lightbox-dialog.lightbox-dialog--wide {
+    max-width: 1220px;
+}
+
+.lightbox-dialog.lightbox-dialog--wide .lightbox-body img {
+    max-height: 80vh;
 }
 
 .lightbox-head {
@@ -1689,7 +1707,13 @@ footer {
 
     .projects-grid,
     .lab-vertical-grid,
-    .script-strip-grid {
+    .moodboard-strip-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.script-strip-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 

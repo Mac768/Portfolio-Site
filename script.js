@@ -64,13 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Full 2m 03s (1280×720 @ 24fps) voiced 3D animated short film with custom dialogue, SFX, and orchestral score',
                 '8 interactive scene chapters from The Missing Shadow to the Sunrise Waving Shadow twist',
                 'Paired in the theater page with the 1080p silent anime motion-comic edition',
-                'Built from handwritten notebook script pages Scene_01 through Scene_09'
+                'Backed by the 2720×1530 visual development mood board and handwritten notebook script pages Scene_01 through Scene_09'
             ],
             mediaType: 'video-mp4',
             mediaSrc: 'the-stolen-shadow/the_stolen_shadow_master.mp4',
             poster: 'the-stolen-shadow/poster_master.jpg',
             links: [
                 { label: 'Open Short Film Theater', href: 'the-stolen-shadow/', primary: true },
+                { label: 'View Mood Board', href: 'the-stolen-shadow/#mood-board', primary: false },
                 { label: 'Read 9-Page Script', href: 'the-stolen-shadow/#script', primary: false },
                 { label: 'Watch Silent 1080p Cut', href: 'the-stolen-shadow/?cut=silent', primary: false }
             ]
@@ -91,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
             poster: 'the-stolen-shadow/poster_silent.jpg',
             links: [
                 { label: 'Watch Silent 1080p Cut', href: 'the-stolen-shadow/?cut=silent', primary: true },
+                { label: 'View Mood Board', href: 'the-stolen-shadow/#mood-board', primary: false },
                 { label: 'Watch Voiced Short Film', href: 'the-stolen-shadow/', primary: false }
             ]
         },
@@ -360,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
 
@@ -479,8 +481,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 9. Handwritten Script & Pencil Storyboard Lightbox ---
+    // --- 9. Mood Board, Handwritten Script & Pencil Storyboard Lightbox ---
     const SKETCH_GROUPS = {
+        moodboard: [
+            {
+                src: 'the-stolen-shadow/stolen_shadow_mood_board.jpg',
+                title: 'The Stolen Shadow — Visual Development Mood Board (2720×1530)',
+                caption: 'Pre-production pinboard mapping the grim full-moon palette swatches, character turnaround sketches, cobblestone chase, clockwork observatory, essence vials, golden ghost awakening, and magic duel climax.'
+            }
+        ],
         script: [
             { src: 'the-stolen-shadow/script/page_01.jpg', title: 'The Stolen Shadow Script — Page 1 of 9', caption: 'Scene 1: The Missing Shadow — Phantom walks down the cobblestone street, loses his shadow, and hears an evil laugh.' },
             { src: 'the-stolen-shadow/script/page_02.jpg', title: 'The Stolen Shadow Script — Page 2 of 9', caption: 'Rooftop confrontation with the Shadow Thief and the start of Scene 2: The Chase along glowing purple footprints.' },
@@ -501,6 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const sbLb = document.getElementById('sketchbook-lightbox');
+    const sbLbDialog = sbLb ? sbLb.querySelector('.lightbox-dialog') : null;
     const sbLbTitle = document.getElementById('sb-lb-title');
     const sbLbImg = document.getElementById('sb-lb-img');
     const sbLbCaption = document.getElementById('sb-lb-caption');
@@ -515,6 +525,10 @@ document.addEventListener('DOMContentLoaded', () => {
         activeSketchGroup = group;
         activeSketchIdx = (idx + list.length) % list.length;
         const item = list[activeSketchIdx];
+        const isSingle = list.length <= 1;
+        if (sbLbDialog) sbLbDialog.classList.toggle('lightbox-dialog--wide', group === 'moodboard');
+        if (sbLbPrev) sbLbPrev.hidden = isSingle;
+        if (sbLbNext) sbLbNext.hidden = isSingle;
         sbLbTitle.textContent = item.title;
         sbLbImg.src = item.src;
         sbLbImg.alt = item.title;
@@ -552,9 +566,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.addEventListener('keydown', (e) => {
         if (!sbLb || !sbLb.classList.contains('active')) return;
+        const list = SKETCH_GROUPS[activeSketchGroup] || SKETCH_GROUPS.script;
         if (e.key === 'Escape') closeSketchLightbox();
-        else if (e.key === 'ArrowLeft') renderSketchLightbox(activeSketchGroup, activeSketchIdx - 1);
-        else if (e.key === 'ArrowRight') renderSketchLightbox(activeSketchGroup, activeSketchIdx + 1);
+        else if (list.length > 1 && e.key === 'ArrowLeft') renderSketchLightbox(activeSketchGroup, activeSketchIdx - 1);
+        else if (list.length > 1 && e.key === 'ArrowRight') renderSketchLightbox(activeSketchGroup, activeSketchIdx + 1);
     });
 
     // --- 10. Pause sibling inline videos when another starts playing ---
